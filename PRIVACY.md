@@ -5,31 +5,36 @@
 <h1 align="center">Privacy Policy &amp; Data Safety</h1>
 
 <p align="center">
-  <b>Gheychi</b> (<code>com.evergreen.gheychiapp</code> · Google Play: <code>ir.whdyr.gheychiapp</code>) · Open-source Android SMS/MMS manager<br>
-  Effective date: 2026-11-27 · License: GNU GPL-3.0
+  <b>Gheychi Plus</b> (<code>com.rineex.gheychiplus</code> · Google Play: <code>com.rineex.gheychiplus.play</code>) · Open-source Android SMS/MMS manager<br>
+  Effective date: 2026-12-16 · License: GNU GPL-3.0
 </p>
 
 <p align="center">
   <a href="PRIVACY.fa.md">فارسی</a> ·
   <a href="README.en.md">README</a> ·
   <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">Dataset &amp; model</a> ·
-  <a href="https://github.com/MahdiyarGHD/GheychiApp/issues">Issues</a>
+  <a href="https://github.com/pourdaavar/GheychiApp/issues">Issues</a>
 </p>
 
 ---
 
-> **Summary:** Your SMS messages and contacts stay on your phone. Spam detection runs offline on-device, and text only leaves your phone if you explicitly choose to edit and submit a spam/ham report.
+> Spam filtering stays on device. Sharing text for reports, Google or OpenRouter is optional.
 
 ## 🔒 Local-Only Data & On-Device Processing
 
 - **SMS & MMS messages:** Your SMS inbox, conversations, drafts, folders, pinned chats, scheduled sends, trash, and spam quarantine records are stored locally on your device (in Android's Telephony storage and the app's local SQLite database and preferences).
 - **On-device spam filtering:** Spam classification runs locally on your phone using an embedded spam model (`SpamModelStore` / `LinearSpamClassifier`). Incoming and historical messages are **never** automatically uploaded or sent to any server for filtering.
 - **Contacts:** Saved contacts are read locally on your device to display contact names and photos and to avoid treating messages from known contacts as spam. Contact names, numbers, and photos never leave your device.
-- **No user accounts:** Gheychi has no accounts, sign-in, or cloud sync service.
 
 ## 🌐 Network Requests & Optional Data Sharing
 
 Gheychi does not run background telemetry or tracking. **The Google Play build makes no network connections at all:** it does not ask for the `INTERNET` permission, so Android blocks it from the network, and its spam model only changes when Google Play updates the app. Everything in this section applies only to the standalone GitHub APK build, which uses network access (`INTERNET` / `ACCESS_NETWORK_STATE`) only for:
+
+### Google and OpenRouter
+
+Google authorization stores the account name and granted feature flags locally. Choosing a destination fetches lists or calendars. Saving sends the reviewed form fields to Google. Disconnecting requests revocation and clears the local account selection. Delete saved entries directly in Google.
+
+An Android Keystore key protects the OpenRouter API key in non-backup storage. Testing and model lookup contact OpenRouter. Generation sends the edited text, instructions, tone and language to OpenRouter and the selected model provider. No contact metadata is attached. Text can still contain personal details. Provider retention policies apply. Remove the key in Settings. Removing it does not delete past requests at the provider.
 
 ### Optional User-Initiated Spam / Not-Spam Reports
 - **When it happens:** Only when you explicitly choose to report a message as **Spam** or **Not spam** and confirm sending in the editable preview dialog.
@@ -41,8 +46,7 @@ Gheychi does not run background telemetry or tracking. **The Google Play build m
 - **What happens:** The app fetches the public `manifest-linear.json` and `spam.lin` model files over HTTPS from the public GitHub repository [MahdiyarGHD/sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset). No SMS contents, contacts, or user identifiers are uploaded.
 
 ### App Updates (Distribution-Specific)
-- **Google Play builds (`GheychiSelfUpdate=false`):** App self-update checks, APK downloading, and `REQUEST_INSTALL_PACKAGES` are disabled at build time. App updates are handled exclusively by Google Play.
-- **GitHub APK builds (`GheychiSelfUpdate=true`):** Standalone builds check the public GitHub Releases Atom feed (`MahdiyarGHD/GheychiApp`) and download signed release APKs when requested by the user.
+APK self-updates are disabled by default.
 
 ## 📱 Permissions Used
 
@@ -52,8 +56,7 @@ Gheychi does not run background telemetry or tracking. **The Google Play build m
 | `READ_CONTACTS` | Displaying contact names/photos and excluding saved contacts from spam filtering (local only). |
 | `POST_NOTIFICATIONS` | Showing local message, delivery report, and daily spam summary notifications. |
 | `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED` | Delivering scheduled messages and daily spam summary notifications on time and restoring alarms after reboot. |
-| `INTERNET`, `ACCESS_NETWORK_STATE` | **Not included in Google Play builds.** Used only in standalone GitHub APK builds for public spam model updates, in-app updates, and optional user-confirmed spam/ham reports. |
-| `REQUEST_INSTALL_PACKAGES` | **Not included in Google Play builds.** Used only in standalone GitHub APK builds for in-app updates. |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Standalone only for model updates, reports, Google and OpenRouter |
 
 ## 🛡️ Ads, Analytics & Third-Party Trackers
 
@@ -79,4 +82,4 @@ Gheychi does not run background telemetry or tracking. **The Google Play build m
 
 ## 📬 Contact
 
-If you have questions about this policy or want to report a privacy issue, please open an issue at [github.com/MahdiyarGHD/GheychiApp/issues](https://github.com/MahdiyarGHD/GheychiApp/issues).
+If you have questions about this policy or want to report a privacy issue, please open an issue at [github.com/pourdaavar/GheychiApp/issues](https://github.com/pourdaavar/GheychiApp/issues).

@@ -3,31 +3,31 @@ namespace Gheychi.App.Platforms.Android.Notifications;
 internal static class NotificationIds
 {
     public const string ChannelMessages = "messages";
-    public const string GroupKey = "com.evergreen.gheychiapp.MESSAGES";
+    public const string GroupKey = "com.rineex.gheychiplus.MESSAGES";
     public const int SummaryId = 1;
 
     public const string ChannelSpamDigest = "spam_digest";
-    public const string SpamDigestGroupKey = "com.evergreen.gheychiapp.SPAM_DIGEST";
+    public const string SpamDigestGroupKey = "com.rineex.gheychiplus.SPAM_DIGEST";
     public const int SpamDigestId = 2;
 
     public const string ChannelDelivery = "delivery_reports";
-    public const string DeliveryGroupKey = "com.evergreen.gheychiapp.DELIVERY";
+    public const string DeliveryGroupKey = "com.rineex.gheychiplus.DELIVERY";
     public const string DeliveryTag = "delivery";
 
 #if SELF_UPDATE
     public const string ChannelUpdates = "app_updates";
-    public const string UpdateGroupKey = "com.evergreen.gheychiapp.UPDATES";
+    public const string UpdateGroupKey = "com.rineex.gheychiplus.UPDATES";
     public const int UpdateId = 3;
 #endif
 
-    public const string ExtraThreadId = "com.evergreen.gheychiapp.THREAD_ID";
-    public const string ExtraAddress = "com.evergreen.gheychiapp.ADDRESS";
-    public const string ExtraName = "com.evergreen.gheychiapp.NAME";
-    public const string ExtraSubId = "com.evergreen.gheychiapp.SUB_ID";
-    public const string ExtraCode = "com.evergreen.gheychiapp.CODE";
-    public const string ExtraOpenSpamTab = "com.evergreen.gheychiapp.OPEN_SPAM_TAB";
+    public const string ExtraThreadId = "com.rineex.gheychiplus.THREAD_ID";
+    public const string ExtraAddress = "com.rineex.gheychiplus.ADDRESS";
+    public const string ExtraName = "com.rineex.gheychiplus.NAME";
+    public const string ExtraSubId = "com.rineex.gheychiplus.SUB_ID";
+    public const string ExtraCode = "com.rineex.gheychiplus.CODE";
+    public const string ExtraOpenSpamTab = "com.rineex.gheychiplus.OPEN_SPAM_TAB";
 #if SELF_UPDATE
-    public const string ExtraOpenAbout = "com.evergreen.gheychiapp.OPEN_ABOUT";
+    public const string ExtraOpenAbout = "com.rineex.gheychiplus.OPEN_ABOUT";
 #endif
 
     private const int ThreadIdBase = 1000;

@@ -45,9 +45,16 @@ public partial class SettingsPage : UserControl
     private int _summaryVersion;
     private int _zIndex;
 
+    private async void OnIntegrationsTapped(object? sender, TappedEventArgs e)
+    {
+        try { await Integrations.Organizer.Settings(); }
+        catch (Exception ex) { Toast.Show(Integrations.IntegrationForm.Error(ex)); }
+    }
+
     public SettingsPage()
     {
         InitializeComponent();
+        IntegrationRow.IsVisible = AppBuildFeatures.IntegrationsEnabled;
 
         var services = IPlatformApplication.Current?.Services;
         _sms = services?.GetService<ISmsService>();

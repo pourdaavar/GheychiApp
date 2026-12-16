@@ -82,6 +82,7 @@ public partial class ChatView : UserControl
     public ChatView()
     {
         InitializeComponent();
+        WriteAI.IsVisible = ReplyAI.IsVisible = AppBuildFeatures.IntegrationsEnabled;
         // Room for two lines more than the box had at the default text size, whatever the size is.
         MessageEntry.MaxHeight += 2 * Gheychi.App.Theming.TextScale.Body * 1.4;
 
@@ -331,6 +332,7 @@ public partial class ChatView : UserControl
         BlockedBar.IsVisible = blocked;
         NoReplyBar.IsVisible = noReply;
         Composer.IsVisible = !blocked && !noReply;
+        ReplyAI.IsVisible = Composer.IsVisible && AppBuildFeatures.IntegrationsEnabled;
     }
 
     // The whole pill is the input, not only the line of text in it.
@@ -1032,6 +1034,7 @@ public partial class ChatView : UserControl
 
         // A message still in the send delay is not stored yet: only copying makes sense.
         var stored = !msg.IsHeld;
+        OrganizerActions.IsVisible = stored && AppBuildFeatures.IntegrationsEnabled;
         MenuStarRow.IsVisible = stored;
         MenuDividerTop.IsVisible = stored;
         MenuSelectRow.IsVisible = stored;

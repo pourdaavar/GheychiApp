@@ -154,7 +154,7 @@ public static class Sheet
     /// Shows what <paramref name="build"/> makes and completes with the value passed to the callback it is given, or with
     /// <paramref name="dismissed"/> when the user taps outside or goes back.
     /// </summary>
-    public static async Task<T> ShowAsync<T>(Func<Action<T>, Control> build, T dismissed, bool centered = false)
+    public static async Task<T> ShowAsync<T>(Func<Action<T>, Control> build, T dismissed, bool centered = false, Action? onClosing = null)
     {
         if (MainView.Current is not { } main)
             return dismissed;
@@ -172,6 +172,7 @@ public static class Sheet
                 return;
 
             closing = true;
+            onClosing?.Invoke();
             Dismissers.Remove(dismiss);
             done.TrySetResult(value);
             _ = CloseAsync();

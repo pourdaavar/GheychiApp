@@ -13,13 +13,12 @@ internal static class AppIconSwitcher
     /// <summary>Icon id (an AppPreferences.Icon* value) and its launcher alias, the Gheychi icon first.</summary>
     public static readonly IReadOnlyList<(string Icon, string Alias)> Icons =
     [
-        // The name MainActivity had before the aliases, kept so an update leaves the existing home-screen icon in place.
-        (AppPreferences.IconGheychi, "crc6426d4b22b25096775.MainActivity"),
-        (AppPreferences.IconStock, "com.evergreen.gheychiapp.LauncherStock"),
-        (AppPreferences.IconBubble, "com.evergreen.gheychiapp.LauncherBubble"),
-        (AppPreferences.IconDots, "com.evergreen.gheychiapp.LauncherDots"),
-        (AppPreferences.IconForum, "com.evergreen.gheychiapp.LauncherForum"),
-        (AppPreferences.IconLight, "com.evergreen.gheychiapp.LauncherLight")
+        (AppPreferences.IconGheychi, "com.rineex.gheychiplus.LauncherPlus"),
+        (AppPreferences.IconStock, "com.rineex.gheychiplus.LauncherStock"),
+        (AppPreferences.IconBubble, "com.rineex.gheychiplus.LauncherBubble"),
+        (AppPreferences.IconDots, "com.rineex.gheychiplus.LauncherDots"),
+        (AppPreferences.IconForum, "com.rineex.gheychiplus.LauncherForum"),
+        (AppPreferences.IconLight, "com.rineex.gheychiplus.LauncherLight")
     ];
 
     /// <summary>

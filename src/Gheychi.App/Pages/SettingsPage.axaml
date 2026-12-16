@@ -34,7 +34,7 @@
                             </Border>
                             <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="Gheychi"
+                                    <TextBlock Text="{loc:Translate App_Tagline}"
                                                FontSize="20"
                                                FontFamily="{x:Static local:AppFonts.Bold}"
                                                Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
@@ -184,6 +184,20 @@
                                 <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
                                     <TextBlock Text="{loc:Translate Settings_Folders}" Classes="rowTitle" />
                                     <TextBlock Text="{loc:Translate Settings_FoldersHint}" Classes="rowSubtitle" />
+                                </StackPanel>
+                                <ui:Icon Grid.Column="2" Classes="chevron" Data="{StaticResource Icon.ChevronRight}" />
+                            </Grid>
+                        </Border>
+                        <Border Classes="divider" />
+                        <Border Classes="row" Tapped="OnIntegrationsTapped" x:Name="IntegrationRow">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border Classes="badge">
+                                    <ui:Icon Classes="badgeIcon" Data="{StaticResource Icon.Send}"
+                                             Foreground="{theme:ThemeBrush Light=#393B3E, Dark=#DDDEDF}" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{loc:Translate Plus_Integrations}" Classes="rowTitle" />
+                                    <TextBlock Text="{loc:Translate Plus_IntegrationsHint}" Classes="rowSubtitle" />
                                 </StackPanel>
                                 <ui:Icon Grid.Column="2" Classes="chevron" Data="{StaticResource Icon.ChevronRight}" />
                             </Grid>

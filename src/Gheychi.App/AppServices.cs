@@ -1,3 +1,6 @@
+using Gheychi.Core.Integrations;
+using Gheychi.Infrastructure.Integrations;
+using Gheychi.App.Integrations;
 using Gheychi.App.Platforms.Android.Services;
 using Gheychi.App.ViewModels;
 using Gheychi.Core.Notifications;
@@ -54,6 +57,12 @@ internal static class AppServices
             Path.Combine(FileSystem.CacheDirectory, "updates")));
 #endif
 #if !GOOGLE_PLAY
+        services.Singleton<ISecureCredentialStore>(() => new AndroidCredentials());
+        services.Singleton<IGoogleAuthorizationService>(() => new GoogleAuthorization());
+        services.Singleton<IMessageGenerationService>(() => new OpenRouter(new HttpClient { Timeout = TimeSpan.FromSeconds(60) }));
+        services.Singleton(() => new GoogleOrganizer(new HttpClient { Timeout = TimeSpan.FromSeconds(30) }));
+        services.Singleton<IGoogleTasksService>(services.Get<GoogleOrganizer>);
+        services.Singleton<IGoogleCalendarService>(services.Get<GoogleOrganizer>);
         // The Google Play build has no INTERNET permission: its spam model only changes with the app.
         services.Singleton<ISpamReporter>(() => new GoogleFormSpamReporter(new HttpClient { Timeout = TimeSpan.FromSeconds(30) }));
         services.Singleton<ISpamModelSource>(() => new GitHubSpamModelSource(

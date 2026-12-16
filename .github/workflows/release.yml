@@ -315,8 +315,8 @@ jobs:
           dotnet publish "$APP_PROJECT" "${args[@]}"
           manifest=src/Gheychi.App/obj/Release/net11.0-android/android/AndroidManifest.xml
           test -f "$manifest"
-          if ! grep -q 'package="ir.whdyr.gheychiapp"' "$manifest"; then
-            echo "::error::The Google Play build does not use package ID 'ir.whdyr.gheychiapp'."
+          if ! grep -q 'package="com.rineex.gheychiplus.play"' "$manifest"; then
+            echo "::error::The Google Play build does not use package ID 'com.rineex.gheychiplus.play'."
             exit 1
           fi
           if grep -q 'android.permission.INTERNET' "$manifest"; then

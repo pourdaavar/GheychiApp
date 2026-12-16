@@ -751,8 +751,13 @@
                 <Border IsVisible="{Binding IsSelectionMode}"
                         Padding="12,10"
                         Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
-                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto"
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto"
                           ColumnSpacing="14">
+                        <Border Grid.Column="6" x:Name="ReplyAI" Width="36" Height="40" VerticalAlignment="Center"
+                                Background="Transparent" Tapped="OnReplyAI" AutomationProperties.Name="{loc:Translate Plus_Reply}">
+                            <TextBlock Text="AI" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{StaticResource PrimaryBrush}" />
+                        </Border>
                         <Panel Grid.Column="0"
                                Width="24" Height="24"
                                VerticalAlignment="Center"
@@ -1131,7 +1136,12 @@
                                Foreground="#8A8F98"
                                TextAlignment="Center" />
                 </Border>
-                <Grid x:Name="Composer" ColumnDefinitions="*,Auto,Auto">
+                <Grid x:Name="Composer" ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Border Grid.Column="3" x:Name="WriteAI" Width="36" Height="40" VerticalAlignment="Center"
+                                Background="Transparent" Tapped="OnWriteAI" AutomationProperties.Name="{loc:Translate Plus_Assistant}">
+                            <TextBlock Text="AI" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{StaticResource PrimaryBrush}" />
+                        </Border>
                     <Border Grid.Column="0"
                             Padding="12,0,4,0"
                             MinHeight="44"
@@ -1463,6 +1473,14 @@
                                            VerticalAlignment="Center" />
                             </Grid>
 
+                            <StackPanel x:Name="OrganizerActions">
+                                <Border Background="Transparent" Padding="10,8" Tapped="OnCreateTask">
+                                    <TextBlock Text="{loc:Translate Plus_Task}" FontSize="13" Foreground="{StaticResource PrimaryBrush}" />
+                                </Border>
+                                <Border Background="Transparent" Padding="10,8" Tapped="OnCreateEvent">
+                                    <TextBlock Text="{loc:Translate Plus_Event}" FontSize="13" Foreground="{StaticResource PrimaryBrush}" />
+                                </Border>
+                            </StackPanel>
                             <!-- Star / Unstar -->
                             <Grid ColumnDefinitions="10,Auto,10,*,10"
                                   RowDefinitions="8,Auto,8"

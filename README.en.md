@@ -1,3 +1,5 @@
+> [Gheychi Plus](PLUS.md) adds Google Tasks, Calendar, OpenRouter and Docker builds to the original Gheychi app.
+
 <p align="center">
   <img src="design/gheychi-icon.svg" width="120" alt="Gheychi">
 </p>
@@ -11,7 +13,7 @@
 
 <p align="center">
   <a href="README.md">فارسی</a> ·
-  <a href="https://github.com/MahdiyarGHD/GheychiApp/releases/latest">Download the latest release</a> ·
+  <a href="PLUS.md">Build Gheychi Plus</a> ·
   <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">Dataset &amp; model</a> ·
   <a href="PRIVACY.md">Privacy Policy</a>
 </p>
@@ -76,16 +78,15 @@ Reports sent from the app help improve the dataset and future versions of the mo
 ## 🔒 Privacy
 
 - Spam detection happens entirely on the phone; message text is never sent anywhere to be checked.
-- Text leaves the phone only when you report a message yourself, after you have seen and edited it.
-- Checking for spam model updates (and app updates in GitHub APK builds) only reads public GitHub files.
+- Reports, Google saves and OpenRouter generation share text at your request.
+- Checking for spam model updates only reads public GitHub files.
 - See the full [Privacy Policy & Data Safety](PRIVACY.md) document for details.
 
 ## 📲 Install
 
 - **Requires** Android 7.0 or newer.
-- Download `Gheychi-x.y.z.apk` from the [releases page](https://github.com/MahdiyarGHD/GheychiApp/releases/latest) and install it; it runs on any phone. The smaller APKs each target one processor type: `arm64-v8a` for most phones, `armeabi-v7a` for older ones.
+- [Build Gheychi Plus and set up Google and OpenRouter](PLUS.md).
 - On first launch, set Gheychi as the default SMS app: Android lets only the default SMS app receive and manage messages.
-- New versions are checked for automatically once a day.
 
 ## 🛠️ Building from source
 

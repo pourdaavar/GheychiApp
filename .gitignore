@@ -9,3 +9,6 @@ riderModule.iml
 
 # Trained and released by the sms-spam-dataset repository; the build fetches it.
 src/Gheychi.App/Assets/SpamModel/
+
+# Local Android builds
+/artifacts/

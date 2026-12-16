@@ -15,7 +15,7 @@ namespace Gheychi.App;
 [Activity(
     // A fixed name, because the launcher aliases in AndroidManifest.xml point at it. The launcher entry itself is the
     // alias, so MainLauncher is off: otherwise both icons would show.
-    Name = "com.evergreen.gheychiapp.MainActivity",
+    Name = "com.rineex.gheychiplus.MainActivity",
     Exported = true,
     Label = "@string/app_name",
     Theme = "@style/Gheychi.Splash",
@@ -242,6 +242,9 @@ public class MainActivity : AvaloniaMainActivity
     protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
     {
         base.OnActivityResult(requestCode, resultCode, data);
+#if !GOOGLE_PLAY
+        Integrations.GoogleAuthorization.Result(requestCode, resultCode == Result.Ok ? data : null);
+#endif
 
         if (requestCode == WallpaperPickRequestCode)
         {
