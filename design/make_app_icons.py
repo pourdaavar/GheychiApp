@@ -39,6 +39,7 @@ def save(image, folder, name):
     image.save(folder / (name + '.png'), optimize=True)
 
 
+backgrounds = ["<resources>"]
 for key, colors in palettes.items():
     name = 'appicon' if key == 'gillet' else 'appicon_' + key
     save(render(192, shape='square'), app/'UiAssets/AppIcon', key)
@@ -49,9 +50,10 @@ for key, colors in palettes.items():
         if key == 'gillet':
             save(render(size//2, mono=True), res/('drawable-'+density), 'ic_stat_message')
     save(render(432, .58), res/'drawable-xxxhdpi', name+'_foreground')
+    backgrounds.append(f'    <color name="{name}_background">{colors[0]}</color>')
     for suffix in ['', '_round']:
         (res/'mipmap-anydpi-v26'/(name+suffix+'.xml')).write_text(f'''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="{colors[0]}" />
+    <background android:drawable="@color/{name}_background" />
     <foreground android:drawable="@drawable/{name}_foreground" />
     <monochrome android:drawable="@drawable/appicon_monochrome" />
 </adaptive-icon>
@@ -65,3 +67,5 @@ for key, colors in palettes.items():
             coords = ' '.join(f'{x},{y}' for x,y in points)
             svg.append(f'<polygon fill="{colors[index]}" points="{coords}"/>')
         (root/'design/gillet-icon.svg').write_text('\n'.join(svg+['</svg>','']))
+
+(res/'values/appicon_background.xml').write_text('\n'.join(backgrounds + ['</resources>', '']))
