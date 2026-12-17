@@ -1,31 +1,111 @@
-name: Android 16 install check
+name: Signed Gillet Android 16 check
 on:
+  workflow_dispatch:
   push:
     branches: [diagnose/gillet-install]
-  workflow_dispatch:
-    inputs:
-      run_id:
-        description: Test build run ID
-        required: true
+    paths: ['.github/workflows/install-check.yml']
 permissions:
-  actions: read
   contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  AVALONIA_TELEMETRY_OPTOUT: 1
+  APP_PROJECT: src/Gillet.App/Gillet.App.csproj
+  NDK_VERSION: 27.2.12479018
+
 jobs:
-  install:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: Full
+            offline: false
+          - flavor: Offline
+            offline: true
     steps:
-      - uses: actions/download-artifact@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
-          name: Gillet-test-arm64
-          github-token: ${{ github.token }}
-          run-id: ${{ inputs.run_id || '50127618579' }}
-      - name: Verify signed APK
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      # Release builds are Native AOT (Gillet.App.csproj), which links with the NDK. Pinned rather than the runner's
+      # default so every build uses the NDK the app was tested with.
+      - name: Install Android NDK
         run: |
+          ndk_dir="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [[ ! -x "$ndk_dir/ndk-build" || ! -f "$ndk_dir/source.properties" ]]; then
+            sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+            for attempt in 1 2 3; do
+              if "$sdkmanager" --install "ndk;$NDK_VERSION" < <(yes); then
+                break
+              fi
+              if [[ "$attempt" == 3 ]]; then
+                echo "::error::Android NDK $NDK_VERSION installation failed after $attempt attempts."
+                exit 1
+              fi
+              sleep "$((attempt * 10))"
+            done
+          fi
+          test -x "$ndk_dir/ndk-build"
+          test -f "$ndk_dir/source.properties"
+          echo "ANDROID_NDK_DIR=$ndk_dir" >> "$GITHUB_ENV"
+
+      # The spam model is not in git: the build fetches the latest released one (build/SpamModel.targets).
+      - name: Publish arm64 APK
+        run: >
+          dotnet publish "$APP_PROJECT" -c Release -f net11.0-android -r android-arm64
+          -p:AndroidPackageFormat=apk
+          -p:ApplicationVersion=${{ github.run_number }}
+          -p:GilletGooglePlayBuild=${{ matrix.offline }}
+          -p:InstallAndroidDependencies=true
+          -p:AcceptAndroidSDKLicenses=True
+          -p:AndroidSdkDirectory="${ANDROID_HOME}"
+          -p:AndroidNdkDirectory="${ANDROID_NDK_DIR}"
+
+      - name: Sign and verify release APK
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SIGN_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/release.p12"
+          trap 'rm -f "$key"' EXIT
+          printf %s "$KEYSTORE" | base64 -d > "$key"
           tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          sha256sum *.apk
-          "$tools" verify --verbose --print-certs *.apk
-          "$(dirname "$tools")/zipalign" -c -P 16 4 *.apk
+          apk=Gillet-${{ matrix.flavor }}.apk
+          "$tools" sign --ks "$key" --ks-key-alias "$SIGN_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$apk" src/Gillet.App/bin/Release/net11.0-android/android-arm64/publish/*-Signed.apk
+          "$tools" verify --verbose --print-certs "$apk"
+          "$(dirname "$tools")/zipalign" -c -P 16 4 "$apk"
+          "$(dirname "$tools")/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging"
+          grep -E '^package:|^native-code:' "$RUNNER_TEMP/badging"
+          if [ "${{ matrix.offline }}" = true ]; then
+            if grep -q android.permission.INTERNET "$RUNNER_TEMP/badging"; then exit 1; fi
+          else
+            grep android.permission.INTERNET "$RUNNER_TEMP/badging"
+          fi
+          sha256sum "$apk"
       - name: Enable hardware acceleration
         run: sudo chmod 666 /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
@@ -35,6 +115,10 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: |
-            adb shell getprop ro.product.cpu.abilist
-            adb install --no-streaming *.apk || { adb logcat -d -s PackageManager PackageInstaller installd; exit 1; }
-            adb shell pm path com.rineex.gillet
+            adb install --no-streaming Gillet-${{ matrix.flavor }}.apk
+            adb shell pm path ${{ matrix.offline && 'com.rineex.gillet.play' || 'com.rineex.gillet' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gillet-${{ matrix.flavor }}
+          path: Gillet-${{ matrix.flavor }}.apk
+          if-no-files-found: error
