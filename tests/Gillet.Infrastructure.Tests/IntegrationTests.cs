@@ -70,7 +70,7 @@ public class IntegrationTests
     }
 
     [Fact]
-    public async Task GenerationSendsOnlyReviewedContent()
+    public async Task ReplySeparatesTranscriptFromPreferences()
     {
         var http = new Fake("""{"choices":[{"message":{"content":" سلام "}}]}""");
         var api = new OpenRouter(new HttpClient(http));
@@ -80,7 +80,10 @@ public class IntegrationTests
         Assert.Equal("https://openrouter.ai/api/v1/chat/completions", request.Url.AbsoluteUri);
         Assert.DoesNotContain("secret", request.Body);
         var json = JsonDocument.Parse(request.Body).RootElement;
-        Assert.Equal("Concise\n\nThem: خوبی؟", json.GetProperty("messages")[1].GetProperty("content").GetString());
+        var messages = json.GetProperty("messages");
+        Assert.Contains("Concise", messages[0].GetProperty("content").GetString());
+        Assert.DoesNotContain("خوبی؟", messages[0].GetProperty("content").GetString());
+        Assert.Equal(input.Text, messages[1].GetProperty("content").GetString());
         Assert.Equal("provider/model", json.GetProperty("model").GetString());
     }
 

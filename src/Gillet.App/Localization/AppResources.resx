@@ -2186,8 +2186,10 @@
   <data name="Plus_Enable" xml:space="preserve"><value>Enable</value></data>
   <data name="Plus_ContactsOn" xml:space="preserve"><value>Smart replies for contacts · On</value></data>
   <data name="Plus_ContactsOff" xml:space="preserve"><value>Smart replies for contacts · Off</value></data>
-  <data name="Plus_ContactSharing" xml:space="preserve"><value>When a saved chat opens, its latest incoming SMS goes to OpenRouter and the selected model for up to three drafts. Charges may apply. Individual chat settings take priority.</value></data>
-  <data name="Plus_SmartConsent" xml:space="preserve"><value>The latest incoming SMS and your instructions go to OpenRouter and the selected model for up to three drafts. Organizing also shares the selected SMS and its timestamp. Charges may apply. Sending is manual.</value></data>
+  <data name="Plus_PersonalOn" xml:space="preserve"><value>Learn from this conversation · On</value></data>
+  <data name="Plus_PersonalOff" xml:space="preserve"><value>Learn from this conversation · Off</value></data>
+  <data name="Plus_ContactSharing" xml:space="preserve"><value>OpenRouter and your model receive the latest message and writing preferences. Personalization adds up to 10 recent messages and 3 earlier replies from the same chat. Charges may apply. Tap to send instantly or hold to edit.</value></data>
+  <data name="Plus_SmartConsent" xml:space="preserve"><value>OpenRouter and your model receive the latest SMS and your instructions. Personalization adds recent messages and examples of your replies from this chat. Organizing shares the selected SMS and its time. Charges may apply. Tap a reply to send immediately.</value></data>
   <data name="Plus_SwipeTask" xml:space="preserve"><value>Swipe further to add a task</value></data>
   <data name="Plus_ReleaseTask" xml:space="preserve"><value>✓  Release to add to Google Tasks</value></data>
   <data name="Plus_AlreadyTask" xml:space="preserve"><value>Task already added</value></data>

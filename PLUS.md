@@ -25,7 +25,9 @@ Long-press an SMS and choose a task or event. Edit the title and notes, choose a
 
 In Settings → Integrations → OpenRouter enter a personal key, test it, choose a model by ID or search, and save. Configure tone, language and instructions here. Keep secrets out of instructions. Model charges and provider data policies apply.
 
-Smart replies default to on for saved contacts when OpenRouter is configured. Change the default in OpenRouter settings or override it for one conversation in ⋮. Only the latest message in an open chat can trigger generation, and only if incoming, eligible and visible. One request produces up to three alternatives and may cost money. Tap one to edit it. Tap another to switch choices without losing the text you originally typed. Sending remains manual.
+Smart replies default to on for saved contacts when OpenRouter is configured. Change the default in OpenRouter settings or override it for one conversation in ⋮. Only the latest message in an open chat can trigger generation, and only if incoming, eligible and visible. One request produces up to three alternatives and may cost money. Tap an alternative to send its full text immediately using the selected SIM, bypassing the normal delay. This leaves any text you typed untouched. Long-press to append it to the editor instead.
+
+Personalization uses the last 25 loaded messages from the active conversation to select up to 10 recent turns and three earlier examples of your sent replies. New successful replies inform future suggestions. No separate training database is kept. Turn off learning in OpenRouter settings to use only the latest incoming SMS and writing preferences.
 
 Connect Google Tasks first. Swipe a bubble in either direction until the release cue appears, then release to save to the default Google Tasks list without a confirmation. Drag back to cancel. Long-press for an editable task or event. Smart replies also enable suggested titles, dates and event details. Original SMS text stays in notes. If extraction fails the original SMS is used. Review possible verification codes using the manual editor.
 

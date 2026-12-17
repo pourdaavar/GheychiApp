@@ -936,6 +936,16 @@ public sealed class ChatViewModel : INotifyPropertyChanged
     /// <summary>False for a sender name: nothing can answer it, so the box is replaced by a notice.</summary>
     public bool CanReply => ThreadProfileActions.CanReply(Thread.Phone);
 
+    // A quick reply sends only the tapped text. Keep the user's unsent draft and normal send delay intact.
+    public void SendSuggestedReply(ChatMessage target, string choice)
+    {
+        if (!CanReply || IsSelectionMode || Messages.LastOrDefault() != target || target.IsOutgoing ||
+            string.IsNullOrWhiteSpace(choice) || !target.Suggestions.Contains(choice) || IsUnsettled(choice)) return;
+
+        // SendNowAsync appends the outgoing bubble synchronously, invalidating the target before another tap.
+        _ = SendNowAsync(choice, ResolveSubId(0));
+    }
+
     public async void Send()
     {
         if (!CanReply || string.IsNullOrWhiteSpace(Draft))

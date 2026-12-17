@@ -16,10 +16,14 @@
                     BorderBrush="{theme:ThemeBrush Light=#F7C699, Dark=#795337}"
                     BorderThickness="1" CornerRadius="15" Padding="11,8"
                     Margin="0,4,0,2" HorizontalAlignment="Left">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="7">
-                    <TextBlock Text="↩" FontSize="16" Foreground="{StaticResource PrimaryBrush}" />
-                    <TextBlock Grid.Column="1" Text="{Binding .}" TextWrapping="Wrap"
-                               FontSize="14" MaxLines="3" TextTrimming="CharacterEllipsis"
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <ui:Icon Data="{StaticResource Icon.Send}" Width="16" Height="16"
+                                 HorizontalAlignment="Center" Foreground="{StaticResource PrimaryBrush}" />
+                        <TextBlock Text="{loc:Translate Chat_Send}" FontSize="11"
+                                   Foreground="{theme:ThemeBrush Light=#743604, Dark=#FFD8B4}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding .}" TextWrapping="Wrap" FontSize="14"
                                Foreground="{theme:ThemeBrush Light=#743604, Dark=#FFD8B4}" />
                 </Grid>
             </Border>

@@ -69,6 +69,13 @@ internal static class Assistant
             contacts = !contacts;
             return Task.FromResult<string?>(ContactLabel());
         });
+        var personalized = Personalized;
+        string PersonalLabel() => L(personalized ? "PersonalOn" : "PersonalOff");
+        form.Option(PersonalLabel(), () =>
+        {
+            personalized = !personalized;
+            return Task.FromResult<string?>(PersonalLabel());
+        });
         form.Note(L("ContactSharing"));
         var tone = Choice(form, "Tone", Tones);
         var language = Choice(form, "Language", Languages);
@@ -80,6 +87,7 @@ internal static class Assistant
             await Task.Run(() => store.Store(credential), form.Token);
             Pref.Set("ai.model", model.Text.Trim());
             Pref.Set("ai.contacts", contacts);
+            Pref.Set("ai.personalized", personalized);
             Pref.Set("ai.Tone", tone());
             Pref.Set("ai.Language", language());
             Pref.Set("ai.custom", instructions.Text ?? "");
@@ -104,14 +112,18 @@ internal static class Assistant
 
     public static bool ContactsEnabled => Pref.Get("ai.contacts", true);
 
-    public static async Task<string[]> Suggest(string text, CancellationToken ct)
+    public static bool Personalized => Pref.Get("ai.personalized", true);
+
+    public static async Task<string[]> Suggest(IReadOnlyList<ReplyTurn> turns, CancellationToken ct)
     {
         var instructions = Pref.Get("ai.custom", "");
-        if (!MessageDetails.CanSuggest(text + instructions)) return [];
+        if (!string.IsNullOrWhiteSpace(instructions) && !MessageDetails.CanSuggest(instructions)) return [];
+        var text = await Task.Run(() => ReplyContext.Build(turns, DateTime.Now), ct);
+        if (text == null) return [];
         var language = Pref.Get("ai.Language", "Auto");
         var raw = await Generate(new WritingRequest(WritingMode.Reply, text,
             instructions, Pref.Get("ai.Tone", "Friendly"),
-            language == "Auto" ? "Match the input language" : language), ct);
+            language == "Auto" ? "Use my usual language with this person, otherwise match the latest message" : language), ct);
         return raw == null ? [] : ReplyDrafts.Parse(raw);
     }
 

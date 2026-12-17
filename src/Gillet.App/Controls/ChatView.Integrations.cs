@@ -22,7 +22,7 @@ public partial class ChatView
     private DispatcherTimer? _idle;
     private ChatMessage? _replyTarget;
     private CancellationTokenSource? _replyRequest;
-    private string? _draftBeforeChoice, _draftAfterChoice;
+    private ChatMessage? _pressedReplyTarget;
 
     private async void OnSmartTapped(object? sender, TappedEventArgs e)
     {
@@ -63,7 +63,7 @@ public partial class ChatView
         _replyRequest = null;
         if (_replyTarget != null) _replyTarget.Suggestions = [];
         _replyTarget = next;
-        _draftBeforeChoice = _draftAfterChoice = null;
+        _pressedReplyTarget = null;
     }
 
     private void OnChatMessagesChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -107,7 +107,12 @@ public partial class ChatView
         _replyRequest = request;
         try
         {
-            var replies = await Assistant.Suggest(msg.Body, request.Token);
+            // Snapshot before awaiting. Never include the composer, pending sends, or another thread.
+            var turns = vm.Messages.TakeLast(Assistant.Personalized ? 25 : 1)
+                .Where(m => !m.IsHeld && !m.HasFailed && !m.IsUnconfirmed &&
+                            (!m.IsOutgoing || m.IsSent || m.IsDelivered))
+                .Select(m => new ReplyTurn(m.Body, m.IsOutgoing, m.Timestamp)).ToArray();
+            var replies = await Assistant.Suggest(turns, request.Token);
             if (request.IsCancellationRequested || vm.Messages.LastOrDefault() != msg ||
                 !SmartEnabled || !Composer.IsVisible) return;
             msg.Suggestions = replies;
@@ -123,15 +128,26 @@ public partial class ChatView
         }
     }
 
-    private void ChooseReply(ChatViewModel vm, string choice)
+    private void ChooseReply(ChatViewModel vm, string choice, bool edit)
     {
-        if (!Composer.IsVisible || !vm.CanReply || _replyTarget is not { ShowSuggestion: true } msg ||
+        if (_closing || IsSearching || !Composer.IsVisible || !vm.CanReply ||
+            _replyTarget is not { ShowSuggestion: true } msg || _pressedReplyTarget != msg ||
             vm.Messages.LastOrDefault() != msg || !msg.Suggestions.Contains(choice)) return;
-        if (_draftAfterChoice == null || vm.Draft != _draftAfterChoice)
-            _draftBeforeChoice = vm.Draft;
-        vm.Draft = _draftAfterChoice = ReplyDrafts.Append(_draftBeforeChoice ?? "", choice);
-        MessageEntry.Focus();
-        MessageEntry.CaretIndex = vm.Draft.Length;
+        _pressedReplyTarget = null;
+        if (edit)
+        {
+            vm.Draft = ReplyDrafts.Append(vm.Draft, choice);
+            MessageEntry.Focus();
+            MessageEntry.CaretIndex = vm.Draft.Length;
+            return;
+        }
+        if (vm.IsUnsettled(choice))
+        {
+            Toast.Show(Localization.LocalizationManager.Instance["Chat_StillSendingTitle"]);
+            return;
+        }
+        vm.SendSuggestedReply(msg, choice);
+        ScrollToEnd();
     }
 
     private readonly HorizontalSwipeTracker _taskSwipe = new(9);

@@ -2186,8 +2186,10 @@
   <data name="Plus_Enable" xml:space="preserve"><value>فعال‌سازی</value></data>
   <data name="Plus_ContactsOn" xml:space="preserve"><value>پاسخ هوشمند برای مخاطبان · روشن</value></data>
   <data name="Plus_ContactsOff" xml:space="preserve"><value>پاسخ هوشمند برای مخاطبان · خاموش</value></data>
-  <data name="Plus_ContactSharing" xml:space="preserve"><value>در گفتگوی مخاطبان ذخیره‌شده، آخرین پیام دریافتی برای پیشنهاد حداکثر سه پاسخ به OpenRouter و مدل انتخابی ارسال می‌شود. ممکن است هزینه داشته باشد. تنظیم هر گفتگو اولویت دارد.</value></data>
-  <data name="Plus_SmartConsent" xml:space="preserve"><value>آخرین پیام دریافتی و دستورهای شما برای پیشنهاد پاسخ به OpenRouter و مدل انتخابی ارسال می‌شود. برای کار و رویداد، پیام انتخابی و زمان آن هم ارسال می‌شود. ممکن است هزینه داشته باشد. ارسال پیامک دستی است.</value></data>
+  <data name="Plus_PersonalOn" xml:space="preserve"><value>یادگیری از همین گفتگو · روشن</value></data>
+  <data name="Plus_PersonalOff" xml:space="preserve"><value>یادگیری از همین گفتگو · خاموش</value></data>
+  <data name="Plus_ContactSharing" xml:space="preserve"><value>پیام آخر و تنظیمات نوشتاری به OpenRouter و مدل انتخابی ارسال می‌شود. با یادگیری، تا ۱۰ پیام اخیر و ۳ نمونه از پاسخ‌های قبلی شما در همین گفتگو هم ارسال می‌شود. ممکن است هزینه داشته باشد. لمس برای ارسال فوری، نگه داشتن برای ویرایش.</value></data>
+  <data name="Plus_SmartConsent" xml:space="preserve"><value>آخرین پیام و تنظیمات نوشتاری به OpenRouter ارسال می‌شود. با یادگیری، پیام‌های اخیر و نمونه پاسخ‌های همین گفتگو هم ارسال می‌شوند. برای کار و رویداد، پیام انتخابی و زمان آن ارسال می‌شود. ممکن است هزینه داشته باشد. لمس پاسخ یعنی ارسال فوری.</value></data>
   <data name="Plus_SwipeTask" xml:space="preserve"><value>برای افزودن کار بیشتر بکشید</value></data>
   <data name="Plus_ReleaseTask" xml:space="preserve"><value>✓  برای افزودن به کارهای گوگل رها کنید</value></data>
   <data name="Plus_AlreadyTask" xml:space="preserve"><value>این کار قبلاً اضافه شده است</value></data>

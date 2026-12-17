@@ -752,6 +752,7 @@ public partial class ChatView : UserControl
         _pressMoved = false;
         _pressInBackEdge = SystemEdgeGestures.IsInBackEdge(this, _pressPoint);
         _stoppedFling = Environment.TickCount64 - _lastOffsetChangeTick < 80;
+        _pressedReplyTarget = PartOf(e.Source as Visual) == "suggestion" ? _replyTarget : null;
         BeginTaskSwipe(e);
     }
 
@@ -787,7 +788,8 @@ public partial class ChatView : UserControl
         var context = (e.Source as StyledElement)?.DataContext;
         if (part == "suggestion" && context is string choice)
         {
-            ChooseReply(vm, choice);
+            if (Point.Distance(_pressPoint, e.GetPosition(this)) <= TapSlop)
+                ChooseReply(vm, choice, edit: false);
             return;
         }
         if (context is not ChatMessage message) return;
@@ -836,6 +838,15 @@ public partial class ChatView : UserControl
             return;
 
         CloseTextSelection();
+
+        if (PartOf(e.Source as Visual) == "suggestion" && e.Source is StyledElement { DataContext: string choice })
+        {
+            _holdFired = true;
+            e.Handled = true;
+            TriggerHaptic(global::Android.Views.FeedbackConstants.LongPress);
+            ChooseReply(Vm, choice, edit: true);
+            return;
+        }
 
         for (var visual = e.Source as Visual; visual is not null && !ReferenceEquals(visual, MessagesList); visual = visual.GetVisualParent())
         {
