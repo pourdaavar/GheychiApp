@@ -52,8 +52,23 @@ jobs:
       # default so every build uses the NDK the app was tested with.
       - name: Install Android NDK
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
-          echo "ANDROID_NDK_DIR=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          ndk_dir="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [[ ! -x "$ndk_dir/ndk-build" || ! -f "$ndk_dir/source.properties" ]]; then
+            sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+            for attempt in 1 2 3; do
+              if "$sdkmanager" --install "ndk;$NDK_VERSION" < <(yes); then
+                break
+              fi
+              if [[ "$attempt" == 3 ]]; then
+                echo "::error::Android NDK $NDK_VERSION installation failed after $attempt attempts."
+                exit 1
+              fi
+              sleep "$((attempt * 10))"
+            done
+          fi
+          test -x "$ndk_dir/ndk-build"
+          test -f "$ndk_dir/source.properties"
+          echo "ANDROID_NDK_DIR=$ndk_dir" >> "$GITHUB_ENV"
 
       # The spam model is not in git: the build fetches the latest released one (build/SpamModel.targets).
       - name: Publish arm64 APK
