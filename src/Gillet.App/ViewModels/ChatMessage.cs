@@ -213,11 +213,21 @@ public sealed class ChatMessage : INotifyPropertyChanged
     public IBrush SelectionStroke => _isSelected ? Palette.Transparent : UncheckedStroke;
     public double SelectionStrokeThickness => _isSelected ? 0 : 1.5;
 
+    private string? _suggestion;
+    public string? Suggestion
+    {
+        get => _suggestion;
+        set { if (SetField(ref _suggestion, value)) OnPropertyChanged(nameof(ShowSuggestion)); }
+    }
+    public bool ShowSuggestion => !IsSelectionMode && !string.IsNullOrEmpty(Suggestion);
+    internal bool SuggestionRequested { get; set; }
+    internal bool TaskSaved { get; set; }
+
     private bool _isSelectionMode;
     public bool IsSelectionMode
     {
         get => _isSelectionMode;
-        set => SetField(ref _isSelectionMode, value);
+        set { if (SetField(ref _isSelectionMode, value)) OnPropertyChanged(nameof(ShowSuggestion)); }
     }
 
     private static readonly IBrush MatchStroke = Palette.Brush("#F2B84B");

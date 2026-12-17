@@ -85,6 +85,8 @@ public partial class ChatView
 
     private void OnHeaderMenuTapped(object? sender, TappedEventArgs e)
     {
+        SmartRow.IsVisible = AppBuildFeatures.IntegrationsEnabled && Vm?.Thread.ThreadId > 0 && !BlockedBar.IsVisible;
+        SmartLabel.Text = Integrations.IntegrationForm.L(SmartEnabled ? "SmartOff" : "SmartOn");
         PrepareHeaderMenu();
         MenuMotion.Open(HeaderMenuOverlay);
     }

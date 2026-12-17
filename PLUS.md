@@ -25,7 +25,9 @@ Long-press an SMS and choose a task or event. Edit the title and notes, choose a
 
 In Settings → Integrations → OpenRouter enter a personal key, test it, choose a model by ID or search, and save. Configure tone, language and instructions here. Keep secrets out of instructions. Model charges and provider data policies apply.
 
-Tap AI beside the composer to write, rewrite or shorten. For a reply, long-press an SMS, select more messages and tap AI in the selection toolbar. Edit the transcript and instructions before generating. Review the result and use it as a draft. Sending remains manual.
+Open a conversation and choose ⋮ → Enable smart replies. This opt-in applies to that chat only. Eligible visible incoming messages are sent individually to the selected model. Suggestions may cost money. Tap a suggestion to append it to your editable draft. Sending remains manual. Disable it from the same menu.
+
+Connect Google Tasks first. Swipe a bubble in either direction until the release cue appears, then release to save to the default Google Tasks list without a confirmation. Drag back to cancel. Long-press for an editable task or event. Smart replies also enable suggested titles, dates and event details. Original SMS text stays in notes. If extraction fails the original SMS is used. Review possible verification codes using the manual editor.
 
 ## Device checks
 
@@ -33,7 +35,7 @@ Test both app languages and a narrow screen. Verify the original app can coexist
 
 ### Integration regression checks
 
-- With a configured model, trace credential reads on a chat tap. Expect one background read. Cancel setup with an empty key and confirm no generation request is sent.
+- With a configured model, enable smart replies in one conversation. Verify no suggestions in other chats, no automatic SMS send, and no automatic uploads of detected codes. Test swipes both ways, short drags, vertical scroll, cancellation and duplicate swipes.
 - Type rapidly in the model search, then close it within 250 ms. Confirm no delayed redraw after closing. Pause typing and verify only the last query renders up to 30 matches.
 - Select a timed event spanning three dates, toggle all-day twice and verify both original times and dates. Save in all-day mode and verify the last displayed day is included.
 - With a test account, start a task or event save, edit notes while authorization is pending and confirm only the initial content arrives. Repeat with an OTP in the initial notes and cancel the warning. Verify no request is sent.

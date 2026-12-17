@@ -27,6 +27,7 @@ internal static class Assistant
         form.Button(L("Remove"), async () =>
         {
             await Task.Run(() => store.Store(null), form.Token);
+            Pref.Remove("ai.model");
             key.Text = "";
             form.Message(L("Removed"));
         });
@@ -90,66 +91,43 @@ internal static class Assistant
         return () => current;
     }
 
-    public static async Task<string?> Generate(string draft, string? conversation)
+    public static bool Configured => !string.IsNullOrEmpty(Pref.Get("ai.model", ""));
+
+    public static async Task<string?> Suggest(string text, CancellationToken ct)
     {
-        var store = Service<ISecureCredentialStore>();
+        var instructions = Pref.Get("ai.custom", "");
+        if (!MessageDetails.CanSuggest(text + instructions)) return null;
+        var language = Pref.Get("ai.Language", "Auto");
+        return await Generate(new WritingRequest(WritingMode.Reply, text,
+            "Give one short natural reply. " + instructions, Pref.Get("ai.Tone", "Friendly"),
+            language == "Auto" ? "Match the input language" : language), ct);
+    }
+
+    public static async Task<MessageDetails?> Details(string text, DateTime timestamp, CancellationToken ct)
+    {
+        if (!MessageDetails.CanSuggest(text)) return null;
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        try
+        {
+            var reference = FormattableString.Invariant($"Local SMS timestamp: {timestamp:yyyy-MM-dd HH:mm}.");
+            var json = await Generate(new WritingRequest(WritingMode.Details, text, reference, "", ""), timeout.Token);
+            return json == null ? null : MessageDetails.Parse(json);
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+            // A missing key, busy model or malformed response must not prevent organizing the SMS.
+            return null;
+        }
+    }
+
+    private static async Task<string?> Generate(WritingRequest request, CancellationToken ct)
+    {
         var model = Pref.Get("ai.model", "");
-        var key = string.IsNullOrEmpty(model) ? null : await Task.Run(store.Read);
-        if (key == null)
-        {
-            if (!await Settings()) return null;
-            model = Pref.Get("ai.model", "");
-            key = await Task.Run(store.Read);
-            if (key == null || string.IsNullOrEmpty(model)) return null;
-        }
-
-        var mode = WritingMode.Reply;
-        if (conversation == null)
-        {
-            var modes = string.IsNullOrWhiteSpace(draft) ? new[] { WritingMode.Write } :
-                [WritingMode.Write, WritingMode.Rewrite, WritingMode.Shorten];
-            var choice = await Choose(L("Assistant"), modes.Select(x => L(x.ToString())).ToArray());
-            if (choice == Cancel || choice == null) return null;
-            mode = modes.First(x => L(x.ToString()) == choice);
-        }
-
-        string? accepted = null;
-        await Show(L(mode.ToString()), form =>
-        {
-            form.Note(L("Share") + " · " + model);
-            var input = form.Input(L("Preview"), conversation ?? (mode == WritingMode.Write ? "" : draft), true);
-            var instructions = form.Input(L("Instructions"), Pref.Get("ai.custom", ""), true);
-            var tone = Choice(form, "Tone", Tones);
-            var language = Choice(form, "Language", Languages);
-            form.Button(L("Generate"), async () =>
-            {
-                var request = new WritingRequest(mode, input.Text ?? "", instructions.Text ?? "", tone(),
-                    language() == "Auto" ? "Match the input language" : language());
-                var content = request.Text + "\n" + request.Instructions;
-                if ((OtpDetector.Find(content) != null || content.Count(char.IsDigit) >= 6) &&
-                    !await Dialogs.AlertAsync(L("Sensitive"), L("Warning"), L("Generate"), Cancel)) return;
-                bool again;
-                do
-                {
-                    again = false;
-                    var result = await Service<IMessageGenerationService>().GenerateAsync(key, model, request, form.Token);
-                    if (form.Token.IsCancellationRequested) return;
-                    await Show(L("Review"), review =>
-                    {
-                        var text = review.Input(L("Draft"), result, true);
-                        review.Button(L("Use"), () =>
-                        {
-                            if (string.IsNullOrWhiteSpace(text.Text)) throw new ArgumentException();
-                            accepted = text.Text;
-                            review.Done();
-                            return Task.CompletedTask;
-                        }, true);
-                        review.Button(L("Again"), () => { again = true; review.Done(); return Task.CompletedTask; });
-                    });
-                } while (again && !form.Token.IsCancellationRequested);
-                if (accepted != null) form.Done();
-            }, true);
-        });
-        return accepted;
+        if (string.IsNullOrEmpty(model)) return null;
+        var store = Service<ISecureCredentialStore>();
+        if (await Task.Run(store.Read, ct) is not { } key) return null;
+        ct.ThrowIfCancellationRequested();
+        return await Service<IMessageGenerationService>().GenerateAsync(key, model, request, ct);
     }
 }

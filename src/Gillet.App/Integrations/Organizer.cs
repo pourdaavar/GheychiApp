@@ -35,7 +35,15 @@ internal static class Organizer
         });
     }
 
-    public static async Task Create(string sms, GoogleFeature feature)
+    public static async Task AddTask(string sms, MessageDetails? details)
+    {
+        var token = await Google.TokenAsync(GoogleFeature.Tasks);
+        var draft = new TaskDraft(details?.Title ?? sms.Trim().Split('\n')[0].Trim(), sms, details?.Date);
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        await Service<IGoogleTasksService>().CreateAsync(token, "@default", draft, timeout.Token);
+    }
+
+    public static async Task Create(string sms, GoogleFeature feature, MessageDetails? details = null)
     {
         bool calendar = feature == GoogleFeature.Calendar;
         var tasks = Service<IGoogleTasksService>();
@@ -46,7 +54,7 @@ internal static class Organizer
         {
             var account = Sheet.Label(initialAccount ?? L("SelectAccount"), 15, Sheet.Ink);
             form.Add(account);
-            var title = form.Input(L("Title"), sms.Trim().Split('\n')[0].Trim());
+            var title = form.Input(L("Title"), details?.Title ?? sms.Trim().Split('\n')[0].Trim());
             var notes = form.Input(L("Notes"), sms, true);
             var destination = new Destination(calendar ? "primary" : "@default", L(calendar ? "Primary" : "Default"));
             form.Option(destination.Name, async () =>
@@ -61,10 +69,11 @@ internal static class Organizer
                 return destination.Name;
             });
 
-            var location = calendar ? form.Input(L("Location")) : null;
-            DateTime? due = null;
+            var location = calendar ? form.Input(L("Location"), details?.Location ?? "") : null;
+            DateTime? due = details?.Date?.ToDateTime(TimeOnly.MinValue);
             var start = DateTime.Now.AddHours(1);
-            start = start.Date.AddHours(start.Hour);
+            start = (details?.Date ?? DateOnly.FromDateTime(start))
+                .ToDateTime(details?.Time ?? new TimeOnly(start.Hour, 0));
             var end = start.AddHours(1);
             var allDay = false;
             int? reminder = null;
@@ -73,7 +82,7 @@ internal static class Organizer
                 (calendar && !allDay ? " · " + dates.FormatMessageTime(value, CultureInfo.CurrentUICulture) : "");
             if (!calendar)
             {
-                var label = form.Option(L("Due"), async () =>
+                var label = form.Option(due is { } initial ? Display(initial) : L("Due"), async () =>
                 {
                     if (await DateTimeSheets.PickDateAsync(DateTimeOffset.Now) is { } day) due = day;
                     return due is { } d ? Display(d) : L("Due");

@@ -32,9 +32,9 @@ Gillet does not run background telemetry or tracking. **The Google Play build ma
 
 ### Google and OpenRouter
 
-Google authorization stores the account name and granted feature flags locally. Choosing a destination fetches lists or calendars. Saving sends the reviewed form fields to Google. Disconnecting requests revocation and clears the local account selection. Delete saved entries directly in Google.
+Google authorization stores the account name and granted feature flags locally. Choosing a destination fetches lists or calendars. Saving sends the reviewed form fields to Google. Swiping a bubble past the release cue sends its text and any suggested task details to your default Google Tasks list immediately. Disconnecting requests revocation and clears the local account selection. Delete saved entries directly in Google.
 
-An Android Keystore key protects the OpenRouter API key in non-backup storage. Testing and model lookup contact OpenRouter. Generation sends the edited text, instructions, tone and language to OpenRouter and the selected model provider. No contact metadata is attached. Text can still contain personal details. Provider retention policies apply. Remove the key in Settings. Removing it does not delete past requests at the provider.
+An Android Keystore key protects the OpenRouter API key in non-backup storage. Testing and model lookup contact OpenRouter. Enabling smart replies for a conversation automatically sends eligible visible incoming messages individually, with instructions, tone and language, to OpenRouter and the selected model provider. In that chat, task and event actions also send the selected SMS and its timestamp for suggested details. Disable in the conversation menu. No contact metadata is attached. Text can still contain personal details. Provider retention policies apply. Remove the key in Settings. Removing it does not delete past requests at the provider.
 
 ### Optional User-Initiated Spam / Not-Spam Reports
 - **When it happens:** Only when you explicitly choose to report a message as **Spam** or **Not spam** and confirm sending in the editable preview dialog.

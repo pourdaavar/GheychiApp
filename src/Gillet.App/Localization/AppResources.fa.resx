@@ -2181,4 +2181,15 @@
   <data name="Plus_Them" xml:space="preserve">
     <value>مخاطب</value>
   </data>
+  <data name="Plus_SmartOn" xml:space="preserve"><value>فعال‌سازی پاسخ هوشمند</value></data>
+  <data name="Plus_SmartOff" xml:space="preserve"><value>خاموش کردن پاسخ هوشمند</value></data>
+  <data name="Plus_Enable" xml:space="preserve"><value>فعال‌سازی</value></data>
+  <data name="Plus_SmartConsent" xml:space="preserve"><value>در این گفتگو، پیام‌های دریافتی روی صفحه و دستورهای شما برای پیشنهاد پاسخ به OpenRouter و مدل انتخابی فرستاده می‌شوند. برای پیشنهاد جزئیات کار و رویداد، پیام انتخابی و زمان آن هم ارسال می‌شود. ممکن است هزینه داشته باشد. با لمس پاسخ آن را ویرایش کنید. پیامک خودکار ارسال نمی‌شود. با کشیدن پیام به چپ یا راست کار گوگل بسازید.</value></data>
+  <data name="Plus_SwipeTask" xml:space="preserve"><value>برای افزودن کار بیشتر بکشید</value></data>
+  <data name="Plus_ReleaseTask" xml:space="preserve"><value>✓  برای افزودن به کارهای گوگل رها کنید</value></data>
+  <data name="Plus_AlreadyTask" xml:space="preserve"><value>این کار قبلاً اضافه شده است</value></data>
+  <data name="Plus_PrivateTask" xml:space="preserve"><value>احتمال وجود کد. برای بررسی پیش از اشتراک، پیام را نگه دارید.</value></data>
+  <data name="Plus_ConnectTasks" xml:space="preserve"><value>کارهای گوگل را در تنظیمات بخش اتصال‌ها وصل کنید</value></data>
+  <data name="Plus_AddingTask" xml:space="preserve"><value>در حال افزودن به کارهای گوگل…</value></data>
+  <data name="Plus_TaskAdded" xml:space="preserve"><value>✓  به کارهای گوگل اضافه شد</value></data>
 </root>

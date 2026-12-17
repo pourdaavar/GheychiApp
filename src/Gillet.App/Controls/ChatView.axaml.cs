@@ -82,7 +82,7 @@ public partial class ChatView : UserControl
     public ChatView()
     {
         InitializeComponent();
-        WriteAI.IsVisible = ReplyAI.IsVisible = AppBuildFeatures.IntegrationsEnabled;
+        MessagesList.AddHandler(PointerReleasedEvent, EndTaskSwipe, RoutingStrategies.Tunnel, handledEventsToo: true);
         // Room for two lines more than the box had at the default text size, whatever the size is.
         MessageEntry.MaxHeight += 2 * Gillet.App.Theming.TextScale.Body * 1.4;
 
@@ -192,6 +192,7 @@ public partial class ChatView : UserControl
 
     private void OnMessagesAppended()
     {
+        QueueSuggestions();
         if (_followTail)
             ScrollToEnd();
         else
@@ -200,6 +201,7 @@ public partial class ChatView : UserControl
 
     private PreparedChatData? PrepareForTransitionCore(ThreadItem thread)
     {
+        ResetSmartChat();
         _closing = false;
         _pressPointer = null;
         _pressMoved = false;
@@ -278,6 +280,7 @@ public partial class ChatView : UserControl
 
     public void Bind(ChatViewModel vm)
     {
+        ResetSmartChat();
         LoadCounterSetting();
         _initialLayoutSettled = false;
         _lastFirstVisibleIndex = -1;
@@ -332,7 +335,7 @@ public partial class ChatView : UserControl
         BlockedBar.IsVisible = blocked;
         NoReplyBar.IsVisible = noReply;
         Composer.IsVisible = !blocked && !noReply;
-        ReplyAI.IsVisible = Composer.IsVisible && AppBuildFeatures.IntegrationsEnabled;
+        QueueSuggestions();
     }
 
     // The whole pill is the input, not only the line of text in it.
@@ -402,6 +405,7 @@ public partial class ChatView : UserControl
 
     public Task Close()
     {
+        ResetSmartChat();
         _closing = true;
         _pressPointer = null;
         _pressMoved = true;
@@ -566,6 +570,7 @@ public partial class ChatView : UserControl
 
     private void OnMessagesScrolled(object? sender, ScrollChangedEventArgs e)
     {
+        QueueSuggestions();
         if (e.OffsetDelta.Y != 0)
         {
             _lastOffsetChangeTick = Environment.TickCount64;
@@ -745,18 +750,22 @@ public partial class ChatView : UserControl
         _pressMoved = false;
         _pressInBackEdge = SystemEdgeGestures.IsInBackEdge(this, _pressPoint);
         _stoppedFling = Environment.TickCount64 - _lastOffsetChangeTick < 80;
+        BeginTaskSwipe(e);
     }
 
     private void OnMessagePointerMoved(object? sender, PointerEventArgs e)
     {
+        MoveTaskSwipe(e);
         if (!_pressMoved && ReferenceEquals(e.Pointer, _pressPointer) && Point.Distance(_pressPoint, e.GetPosition(this)) > TapSlop)
             _pressMoved = true;
     }
 
     private void OnMessagePointerCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
+        if (ReferenceEquals(e.Pointer.Captured, MessagesList) && _taskSwipe.IsDragging) return;
         if (ReferenceEquals(e.Pointer, _pressPointer))
         {
+            ClearTaskSwipe();
             _pressMoved = true;
             _pressPointer = null;
         }
@@ -776,6 +785,15 @@ public partial class ChatView : UserControl
 
         switch (PartOf(e.Source as Visual))
         {
+            case "suggestion":
+                if (message.ShowSuggestion && vm.CanReply && Composer.IsVisible)
+                {
+                    vm.Draft = string.IsNullOrWhiteSpace(vm.Draft) ? message.Suggestion! : vm.Draft + " " + message.Suggestion;
+                    MessageEntry.Focus();
+                    MessageEntry.CaretIndex = vm.Draft.Length;
+                }
+                break;
+
             case "failed":
                 Retry(vm, message);
                 break;

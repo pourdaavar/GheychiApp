@@ -2181,4 +2181,15 @@
   <data name="Plus_Them" xml:space="preserve">
     <value>Them</value>
   </data>
+  <data name="Plus_SmartOn" xml:space="preserve"><value>Enable smart replies</value></data>
+  <data name="Plus_SmartOff" xml:space="preserve"><value>Turn off smart replies</value></data>
+  <data name="Plus_Enable" xml:space="preserve"><value>Enable</value></data>
+  <data name="Plus_SmartConsent" xml:space="preserve"><value>In this chat, visible incoming messages and your instructions go to OpenRouter and the selected model for reply drafts. Task and event suggestions also share the selected SMS and its timestamp. Charges may apply. Tap a reply to edit it. Nothing sends automatically. Swipe either way to save a Google task.</value></data>
+  <data name="Plus_SwipeTask" xml:space="preserve"><value>Swipe further to add a task</value></data>
+  <data name="Plus_ReleaseTask" xml:space="preserve"><value>✓  Release to add to Google Tasks</value></data>
+  <data name="Plus_AlreadyTask" xml:space="preserve"><value>Task already added</value></data>
+  <data name="Plus_PrivateTask" xml:space="preserve"><value>Possible code. Long-press to review before sharing.</value></data>
+  <data name="Plus_ConnectTasks" xml:space="preserve"><value>Connect Google Tasks in Settings → Integrations</value></data>
+  <data name="Plus_AddingTask" xml:space="preserve"><value>Adding to Google Tasks…</value></data>
+  <data name="Plus_TaskAdded" xml:space="preserve"><value>✓  Added to Google Tasks</value></data>
 </root>

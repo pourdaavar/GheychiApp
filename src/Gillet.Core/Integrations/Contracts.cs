@@ -5,7 +5,7 @@ public record Destination(string Id, string Name);
 public record TaskDraft(string Title, string Notes, DateOnly? Due);
 public record EventDraft(string Title, string Notes, string Location, DateTimeOffset Start,
     DateTimeOffset End, bool AllDay, int? ReminderMinutes, string Id);
-public enum WritingMode { Write, Rewrite, Reply, Shorten }
+public enum WritingMode { Write, Rewrite, Reply, Shorten, Details }
 public record WritingRequest(WritingMode Mode, string Text, string Instructions, string Tone, string Language);
 
 public interface ISecureCredentialStore

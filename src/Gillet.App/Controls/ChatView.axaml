@@ -95,6 +95,18 @@
                                        VerticalAlignment="Center" />
                         </Border>
                     </StackPanel>
+                    <Border Tag="suggestion" IsVisible="{Binding ShowSuggestion}"
+                            Background="{theme:ThemeBrush Light=#FFF3E7, Dark=#36271F}"
+                            BorderBrush="{theme:ThemeBrush Light=#F7C699, Dark=#795337}"
+                            BorderThickness="1" CornerRadius="15" Padding="11,8"
+                            Margin="0,4,0,2" HorizontalAlignment="Left">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="7">
+                            <TextBlock Text="↩" FontSize="16" Foreground="{StaticResource PrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Suggestion}" TextWrapping="Wrap"
+                                       FontSize="14" MaxLines="3" TextTrimming="CharacterEllipsis"
+                                       Foreground="{theme:ThemeBrush Light=#743604, Dark=#FFD8B4}" />
+                        </Grid>
+                    </Border>
                 </StackPanel>
             </Grid>
         </DataTemplate>
@@ -206,6 +218,18 @@
                                        VerticalAlignment="Center" />
                         </Border>
                     </StackPanel>
+                    <Border Tag="suggestion" IsVisible="{Binding ShowSuggestion}"
+                            Background="{theme:ThemeBrush Light=#FFF3E7, Dark=#36271F}"
+                            BorderBrush="{theme:ThemeBrush Light=#F7C699, Dark=#795337}"
+                            BorderThickness="1" CornerRadius="15" Padding="11,8"
+                            Margin="0,4,0,2" HorizontalAlignment="Left">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="7">
+                            <TextBlock Text="↩" FontSize="16" Foreground="{StaticResource PrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Suggestion}" TextWrapping="Wrap"
+                                       FontSize="14" MaxLines="3" TextTrimming="CharacterEllipsis"
+                                       Foreground="{theme:ThemeBrush Light=#743604, Dark=#FFD8B4}" />
+                        </Grid>
+                    </Border>
                 </StackPanel>
             </Grid>
         </DataTemplate>
@@ -500,6 +524,18 @@
                                        VerticalAlignment="Center" />
                         </Border>
                     </StackPanel>
+                    <Border Tag="suggestion" IsVisible="{Binding ShowSuggestion}"
+                            Background="{theme:ThemeBrush Light=#FFF3E7, Dark=#36271F}"
+                            BorderBrush="{theme:ThemeBrush Light=#F7C699, Dark=#795337}"
+                            BorderThickness="1" CornerRadius="15" Padding="11,8"
+                            Margin="0,4,0,2" HorizontalAlignment="Left">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="7">
+                            <TextBlock Text="↩" FontSize="16" Foreground="{StaticResource PrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Suggestion}" TextWrapping="Wrap"
+                                       FontSize="14" MaxLines="3" TextTrimming="CharacterEllipsis"
+                                       Foreground="{theme:ThemeBrush Light=#743604, Dark=#FFD8B4}" />
+                        </Grid>
+                    </Border>
                 </StackPanel>
             </Grid>
         </DataTemplate>
@@ -751,13 +787,8 @@
                 <Border IsVisible="{Binding IsSelectionMode}"
                         Padding="12,10"
                         Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
-                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto"
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto"
                           ColumnSpacing="14">
-                        <Border Grid.Column="6" x:Name="ReplyAI" Width="36" Height="40" VerticalAlignment="Center"
-                                Background="Transparent" Tapped="OnReplyAI" AutomationProperties.Name="{loc:Translate Plus_Reply}">
-                            <TextBlock Text="AI" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Foreground="{StaticResource PrimaryBrush}" />
-                        </Border>
                         <Panel Grid.Column="0"
                                Width="24" Height="24"
                                VerticalAlignment="Center"
@@ -944,6 +975,11 @@
                         </ItemsPanelTemplate>
                     </c:ChatList.ItemsPanel>
                 </c:ChatList>
+                <Border x:Name="SwipeHint" IsVisible="False" IsHitTestVisible="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="12,0,12,14"
+                        Background="{theme:ThemeBrush Light=#232629, Dark=#F3F4F6}" CornerRadius="18" Padding="16,9">
+                    <TextBlock x:Name="SwipeLabel" FontSize="14" Foreground="{theme:ThemeBrush Light=#FFFFFF, Dark=#191919}" />
+                </Border>
 
                 <!--
                     Part of a message selected (double tap): a read-only box laid over the bubble's text, with the same
@@ -1136,12 +1172,7 @@
                                Foreground="#8A8F98"
                                TextAlignment="Center" />
                 </Border>
-                <Grid x:Name="Composer" ColumnDefinitions="*,Auto,Auto,Auto">
-                        <Border Grid.Column="3" x:Name="WriteAI" Width="36" Height="40" VerticalAlignment="Center"
-                                Background="Transparent" Tapped="OnWriteAI" AutomationProperties.Name="{loc:Translate Plus_Assistant}">
-                            <TextBlock Text="AI" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Foreground="{StaticResource PrimaryBrush}" />
-                        </Border>
+                <Grid x:Name="Composer" ColumnDefinitions="*,Auto,Auto">
                     <Border Grid.Column="0"
                             Padding="12,0,4,0"
                             MinHeight="44"
@@ -1278,6 +1309,10 @@
                             <ui:Icon Grid.Column="0" Data="{StaticResource Icon.Search}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
                             <TextBlock Grid.Column="1" Text="{loc:Translate Chat_Search}" FontSize="13" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" VerticalAlignment="Center" />
                         </Grid>
+                    </Border>
+                    <Border x:Name="SmartRow" Padding="12,11" Background="Transparent" Tapped="OnSmartTapped">
+                        <TextBlock x:Name="SmartLabel" FontSize="13" FontFamily="{x:Static app:AppFonts.Bold}"
+                                   Foreground="{StaticResource PrimaryBrush}" />
                     </Border>
                     <Border x:Name="MenuDetailsRow" Padding="12,11"
                             Background="Transparent"

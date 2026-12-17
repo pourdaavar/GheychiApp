@@ -2,8 +2,7 @@ name: Signed Gillet Android 16 check
 on:
   workflow_dispatch:
   push:
-    branches: [diagnose/gillet-install]
-    paths: ['.github/workflows/install-check.yml']
+    branches: [diagnose/gillet-install, feat/smart-chat]
 permissions:
   contents: read
 
@@ -43,6 +42,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
+      - name: Unit tests
+        if: matrix.offline == false
+        run: |
+          dotnet test tests/Gillet.Core.Tests -c Release
+          dotnet test tests/Gillet.Infrastructure.Tests -c Release
 
       - name: Install Android workload
         run: dotnet workload install android
