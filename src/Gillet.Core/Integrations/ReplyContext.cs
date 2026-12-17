@@ -36,7 +36,7 @@ public static class ReplyContext
                 if (turn.FromMe) seen.Add(turn.Text);
             }
             else if (turn.FromMe && examples.Count < 3 && turn.Text.Length <= 240 && seen.Add(turn.Text))
-                examples.Add(turn.Text);
+                examples.Add((JsonNode?)turn.Text);
             else continue;
             budget -= turn.Text.Length;
         }
