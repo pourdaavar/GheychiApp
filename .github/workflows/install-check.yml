@@ -1,0 +1,40 @@
+name: Android 16 install check
+on:
+  push:
+    branches: [diagnose/gillet-install]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Test build run ID
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Gillet-test-arm64
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id || '50127618579' }}
+      - name: Verify signed APK
+        run: |
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          sha256sum *.apk
+          "$tools" verify --verbose --print-certs *.apk
+          "$(dirname "$tools")/zipalign" -c -P 16 4 *.apk
+      - name: Enable hardware acceleration
+        run: sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb shell getprop ro.product.cpu.abilist
+            adb install --no-streaming *.apk || { adb logcat -d -s PackageManager PackageInstaller installd; exit 1; }
+            adb shell pm path com.rineex.gillet
