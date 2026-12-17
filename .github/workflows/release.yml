@@ -26,7 +26,7 @@ concurrency:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
-  APP_PROJECT: src/Gheychi.App/Gheychi.App.csproj
+  APP_PROJECT: src/Gillet.App/Gillet.App.csproj
   # rid:abi of each single-ABI APK released next to the universal one; the RuntimeIdentifiers of the app project
   # and GitHubAppReleaseSource.Abis.
   ANDROID_ABIS: android-arm:armeabi-v7a android-arm64:arm64-v8a android-x64:x86_64
@@ -106,7 +106,7 @@ jobs:
       - name: Install Android workload
         run: dotnet workload install android
 
-      # Release builds are Native AOT (Gheychi.App.csproj), which links with the NDK. Pinned rather than the runner's
+      # Release builds are Native AOT (Gillet.App.csproj), which links with the NDK. Pinned rather than the runner's
       # default so every release uses the NDK the app was tested with.
       - name: Install Android NDK
         run: |
@@ -129,7 +129,7 @@ jobs:
           echo "ANDROID_NDK_DIR=$ndk_dir" >> "$GITHUB_ENV"
 
       - name: Core tests
-        run: dotnet test tests/Gheychi.Core.Tests -c Release
+        run: dotnet test tests/Gillet.Core.Tests -c Release
 
       # The spam model is not in git: bundle the latest one the dataset repository released, whatever is on disk.
       - name: Fetch latest spam model
@@ -138,7 +138,7 @@ jobs:
         env:
           MODEL_REPO: MahdiyarGHD/sms-spam-dataset
         run: |
-          dir=src/Gheychi.App/Assets/SpamModel
+          dir=src/Gillet.App/Assets/SpamModel
           rm -rf "$dir" && mkdir -p "$dir"
           manifest="$dir/manifest-linear.json"
           curl -fsSL --retry 3 -o "$manifest" "https://github.com/$MODEL_REPO/releases/latest/download/manifest-linear.json"
@@ -195,16 +195,16 @@ jobs:
           fi
 
           # The universal APK first, then one per ABI. All share the version code, so an update installs over any of
-          # them, whichever ABI it is built for. The ABI is picked with GheychiAbi, not -r (see Gheychi.App.csproj), so
+          # them, whichever ABI it is built for. The ABI is picked with GilletAbi, not -r (see Gillet.App.csproj), so
           # every build lands in the same publish folder: each is moved aside before the next.
-          bin=src/Gheychi.App/bin/Release/net11.0-android
+          bin=src/Gillet.App/bin/Release/net11.0-android
           stage="$RUNNER_TEMP/publish"
           mkdir -p "$stage"
           # Phones only: Native AOT puts all the app code in each ABI's library, so x86_64 would add about 25 MB to it.
-          dotnet publish "$APP_PROJECT" "${args[@]}" -p:GheychiAbi='android-arm%3Bandroid-arm64'
+          dotnet publish "$APP_PROJECT" "${args[@]}" -p:GilletAbi='android-arm%3Bandroid-arm64'
           mv "$bin/publish" "$stage/universal"
           for pair in $ANDROID_ABIS; do
-            dotnet publish "$APP_PROJECT" "${args[@]}" -p:GheychiAbi="${pair%%:*}"
+            dotnet publish "$APP_PROJECT" "${args[@]}" -p:GilletAbi="${pair%%:*}"
             mv "$bin/publish" "$stage/${pair%%:*}"
           done
 
@@ -244,9 +244,9 @@ jobs:
 
           # The in-app updater downloads these by name (GitHubAppReleaseSource.ApkUrl): the APK for the phone's ABI,
           # else the universal one.
-          collect "$RUNNER_TEMP/publish/universal" "Gheychi-$version.apk" "arm64-v8a armeabi-v7a"
+          collect "$RUNNER_TEMP/publish/universal" "Gillet-$version.apk" "arm64-v8a armeabi-v7a"
           for pair in $ANDROID_ABIS; do
-            collect "$RUNNER_TEMP/publish/${pair%%:*}" "Gheychi-$version-${pair#*:}.apk" "${pair#*:}"
+            collect "$RUNNER_TEMP/publish/${pair%%:*}" "Gillet-$version-${pair#*:}.apk" "${pair#*:}"
           done
 
           echo "dir=$out" >> "$GITHUB_OUTPUT"
@@ -255,7 +255,7 @@ jobs:
         if: steps.tag.outputs.play_only != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: Gheychi-${{ steps.tag.outputs.version }}
+          name: Gillet-${{ steps.tag.outputs.version }}
           path: ${{ steps.apk.outputs.dir }}
 
       - name: Decode Play signing keystore
@@ -293,14 +293,14 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           # Clean the self-update build outputs so SELF_UPDATE is not left in compiled assemblies or manifest.
-          rm -rf src/Gheychi.App/obj/Release src/Gheychi.App/bin/Release
+          rm -rf src/Gillet.App/obj/Release src/Gillet.App/bin/Release
 
           args=(
             -c Release
             -f net11.0-android
             -p:AndroidPackageFormat=aab
-            -p:GheychiSelfUpdate=false
-            -p:GheychiGooglePlayBuild=true
+            -p:GilletSelfUpdate=false
+            -p:GilletGooglePlayBuild=true
             -p:ApplicationDisplayVersion="${{ steps.tag.outputs.version }}"
             -p:ApplicationVersion="${{ github.run_number }}"
             -p:InstallAndroidDependencies=true
@@ -328,10 +328,10 @@ jobs:
           fi
 
           dotnet publish "$APP_PROJECT" "${args[@]}"
-          manifest=src/Gheychi.App/obj/Release/net11.0-android/android/AndroidManifest.xml
+          manifest=src/Gillet.App/obj/Release/net11.0-android/android/AndroidManifest.xml
           test -f "$manifest"
-          if ! grep -q 'package="com.rineex.gheychiplus.play"' "$manifest"; then
-            echo "::error::The Google Play build does not use package ID 'com.rineex.gheychiplus.play'."
+          if ! grep -q 'package="com.rineex.gillet.play"' "$manifest"; then
+            echo "::error::The Google Play build does not use package ID 'com.rineex.gillet.play'."
             exit 1
           fi
           if grep -q 'android.permission.INTERNET' "$manifest"; then
@@ -340,7 +340,7 @@ jobs:
           fi
 
           version="${{ steps.tag.outputs.version }}"
-          bin=src/Gheychi.App/bin/Release/net11.0-android/publish
+          bin=src/Gillet.App/bin/Release/net11.0-android/publish
           out="$RUNNER_TEMP/play"
           mkdir -p "$out"
 
@@ -364,14 +364,14 @@ jobs:
             exit 1
           fi
 
-          cp "$aab" "$out/Gheychi-$version-play.aab"
-          (cd "$out" && sha256sum "Gheychi-$version-play.aab" > "Gheychi-$version-play.aab.sha256")
+          cp "$aab" "$out/Gillet-$version-play.aab"
+          (cd "$out" && sha256sum "Gillet-$version-play.aab" > "Gillet-$version-play.aab.sha256")
           echo "dir=$out" >> "$GITHUB_OUTPUT"
 
       - name: Upload Google Play AAB
         uses: actions/upload-artifact@v4
         with:
-          name: Gheychi-${{ steps.tag.outputs.version }}-play
+          name: Gillet-${{ steps.tag.outputs.version }}-play
           path: ${{ steps.play_aab.outputs.dir }}
 
       - name: Publish GitHub release
@@ -387,7 +387,7 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             notes="Bundled spam model v${{ steps.model.outputs.version }}"
-            notes+=$'\n\n'"Gheychi-${{ steps.tag.outputs.version }}.apk installs on any phone. The others are smaller, each for one processor type: arm64-v8a for most phones, armeabi-v7a for older 32-bit ones, x86_64 for emulators."
+            notes+=$'\n\n'"Gillet-${{ steps.tag.outputs.version }}.apk installs on any phone. The others are smaller, each for one processor type: arm64-v8a for most phones, armeabi-v7a for older 32-bit ones, x86_64 for emulators."
             flags=(--verify-tag --generate-notes --title "$TAG" --notes "$notes")
             if [[ "${{ steps.tag.outputs.prerelease }}" == "true" ]]; then
               flags+=(--prerelease)

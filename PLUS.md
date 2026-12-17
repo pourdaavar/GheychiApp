@@ -1,6 +1,6 @@
-# Gheychi Plus · قیچی پلاس
+# Gillet · ژیلت
 
-This GPL-3.0 fork of [Gheychi](https://github.com/MahdiyarGHD/GheychiApp) installs as `com.rineex.gheychiplus`. It has separate preferences and local data. Android shares the SMS provider with the default messaging app. No private app data is migrated. Upstream APK updates are disabled.
+This GPL-3.0 fork of [Gheychi](https://github.com/MahdiyarGHD/GheychiApp) installs as `com.rineex.gillet`. The Play variant uses `com.rineex.gillet.play`. Select Gillet as the default SMS app after installation. It has separate preferences and local data. Android shares the SMS provider with the default messaging app. No private app data is migrated. Upstream APK updates are disabled.
 
 ## Build with Docker
 
@@ -30,3 +30,10 @@ Tap AI beside the composer to write, rewrite or shorten. For a reply, long-press
 ## Device checks
 
 Test both app languages and a narrow screen. Verify the original app can coexist, switch the default SMS role, send and receive on each SIM, schedule a send, check spam filtering, then test both Google destinations and OpenRouter. Check denied consent, offline saves, cancellation, key replacement/removal and disconnect. Verify restarting preserves preferences and does not send drafts.
+
+### Integration regression checks
+
+- With a configured model, trace credential reads on a chat tap. Expect one background read. Cancel setup with an empty key and confirm no generation request is sent.
+- Type rapidly in the model search, then close it within 250 ms. Confirm no delayed redraw after closing. Pause typing and verify only the last query renders up to 30 matches.
+- Select a timed event spanning three dates, toggle all-day twice and verify both original times and dates. Save in all-day mode and verify the last displayed day is included.
+- With a test account, start a task or event save, edit notes while authorization is pending and confirm only the initial content arrives. Repeat with an OTP in the initial notes and cancel the warning. Verify no request is sent.

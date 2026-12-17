@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/Gillet.App/Gillet.App.csproj" />
+  <Project Path="src/Gillet.Core/Gillet.Core.csproj" />
+  <Project Path="src/Gillet.Infrastructure/Gillet.Infrastructure.csproj" />
+  <Project Path="tests/Gillet.Core.Tests/Gillet.Core.Tests.csproj" />
+  <Project Path="tests/Gillet.Infrastructure.Tests/Gillet.Infrastructure.Tests.csproj" />
+</Solution>

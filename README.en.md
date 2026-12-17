@@ -1,10 +1,10 @@
-> [Gheychi Plus](PLUS.md) adds Google Tasks, Calendar, OpenRouter and Docker builds to the original Gheychi app.
+> [Gillet](PLUS.md) adds Google Tasks, Calendar, OpenRouter and Docker builds to the original Gheychi app.
 
 <p align="center">
-  <img src="design/gheychi-icon.svg" width="120" alt="Gheychi">
+  <img src="design/gillet-icon.svg" width="120" alt="Gillet">
 </p>
 
-<h1 align="center">Gheychi</h1>
+<h1 align="center">Gillet</h1>
 
 <p align="center">
   <b>Your SMS inbox without the noise.</b><br>
@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="README.md">فارسی</a> ·
-  <a href="PLUS.md">Build Gheychi Plus</a> ·
+  <a href="PLUS.md">Build Gillet</a> ·
   <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">Dataset &amp; model</a> ·
   <a href="PRIVACY.md">Privacy Policy</a>
 </p>
@@ -24,16 +24,15 @@
   <img src="design/badges/aot.svg" alt=".NET 11 Native AOT">
   <img src="design/badges/model.svg" alt="Spam model on-device">
   <a href="LICENSE"><img src="design/badges/license.svg" alt="License: GPL-3.0"></a>
-  <a href="#-support-gheychi"><img src="design/badges/donate.svg" alt="Donate"></a>
 </p>
 
 ---
 
-## Why Gheychi?
+## Why Gillet?
 
 Every day brings a pile of ads, lotteries and unwanted texts. Each one buzzes with its own notification, pulls your attention away and breaks your focus, and the messages that matter get lost between them.
 
-Gheychi ("scissors" in Persian) is a full SMS app for Android that recognises these messages with a machine-learning model **running on the phone itself** and quietly moves them to a Spam tab. No notification, no sound. Your messages are never sent to a server to be checked.
+Gillet is a full SMS app for Android that recognises these messages with a machine-learning model **running on the phone itself** and quietly moves them to a Spam tab. No notification, no sound. Your messages are never sent to a server to be checked.
 
 ## ✂️ Key features
 
@@ -66,12 +65,12 @@ Gheychi ("scissors" in Persian) is a full SMS app for Android that recognises th
 ### Design
 - A fully **Persian right-to-left** interface, and English.
 - **Material You** colours on Android 12 and later, next to the built-in accent colours.
-- On a Persian phone the app is named قیچی, and Latin text keeps its own font inside the Persian interface.
+- On a Persian phone the app is named ژیلت, and Latin text keeps its own font inside the Persian interface.
 - Built to feel smooth: compiled to native code with Native AOT, so it opens fast, plus incremental loading and native animations.
 
 ## 🧠 Model & dataset
 
-The spam model is trained in a separate repository, [sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset). The SMS dataset, the training code and every model version are published there, and Gheychi downloads new models from it.
+The spam model is trained in a separate repository, [sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset). The SMS dataset, the training code and every model version are published there, and Gillet downloads new models from it.
 
 Reports sent from the app help improve the dataset and future versions of the model.
 
@@ -85,17 +84,17 @@ Reports sent from the app help improve the dataset and future versions of the mo
 ## 📲 Install
 
 - **Requires** Android 7.0 or newer.
-- [Build Gheychi Plus and set up Google and OpenRouter](PLUS.md).
-- On first launch, set Gheychi as the default SMS app: Android lets only the default SMS app receive and manage messages.
+- [Build Gillet and set up Google and OpenRouter](PLUS.md).
+- On first launch, set Gillet as the default SMS app: Android lets only the default SMS app receive and manage messages.
 
 ## 🛠️ Building from source
 
 Requirements: .NET 11 SDK and the Android workload (`dotnet workload install android`), a JDK 17, and the Android NDK r27c (`sdkmanager "ndk;27.2.12479018"`). Release builds are compiled with Native AOT, which needs the NDK; Debug builds don't.
 
 ```bash
-git clone https://github.com/MahdiyarGHD/GheychiApp.git
+git clone https://github.com/pourdaavar/GheychiApp.git
 cd GheychiApp
-dotnet build src/Gheychi.App/Gheychi.App.csproj -c Release -f net11.0-android -p:AndroidNdkDirectory=<android-sdk>/ndk/27.2.12479018
+dotnet build src/Gillet.App/Gillet.App.csproj -c Release -f net11.0-android -p:AndroidNdkDirectory=<android-sdk>/ndk/27.2.12479018
 ```
 
 The spam model is not kept in the repository. The first build downloads its latest version from the [sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset) repository.
@@ -103,39 +102,25 @@ The spam model is not kept in the repository. The first build downloads its late
 Running the tests:
 
 ```bash
-dotnet test tests/Gheychi.Core.Tests
+dotnet test tests/Gillet.Core.Tests
 ```
 
 ## 🧩 Project layout
 
 | Folder | What's in it |
 |---|---|
-| `src/Gheychi.App` | The Avalonia app: pages, controls and Android-specific code |
-| `src/Gheychi.Core` | Platform-independent logic: spam decisions, search, dates, notifications and updates |
-| `src/Gheychi.Infrastructure` | The spam model, SQLite storage, update sources and reports |
+| `src/Gillet.App` | The Avalonia app: pages, controls and Android-specific code |
+| `src/Gillet.Core` | Platform-independent logic: spam decisions, search, dates, notifications and updates |
+| `src/Gillet.Infrastructure` | The spam model, SQLite storage, update sources and reports |
 | `tests/` | Unit tests for Core and Infrastructure |
 
-## 💚 Support Gheychi
+## Credits
 
-<p align="center">
-  <a href="https://www.coffeete.ir/Whdyr"><img src="design/badges/coffeete.svg" alt="Buy me a coffee on Coffeete" height="56"></a>
-</p>
-
-<img src="design/badges/usdt-trc20.svg" alt="USDT on TRC20">
-
-```
-TRryZSfnuNrPq3VFrPjZvysvEE6N8cZUDo
-```
-
-<img src="design/badges/gram-ton.svg" alt="Gram on TON">
-
-```
-UQCxTBCTB78fWfS-n13BSuCm9rbQBZkF07o7OPkF6e9M--HQ
-```
+Gillet is a fork of [Gheychi](https://github.com/MahdiyarGHD/GheychiApp). Thank you to [MahdiyarGHD](https://github.com/MahdiyarGHD) and all contributors for creating and sharing the original app.
 
 ## 📄 License
 
-Copyright © 2026 MahdiyarGHD. Gheychi is free software under the [GNU General Public License v3.0](LICENSE): you can use, study, change and share it, but any copy or modified version you distribute must stay open source, with its source code, under the same license.
+Copyright © 2026 MahdiyarGHD. Gillet is free software under the [GNU General Public License v3.0](LICENSE): you can use, study, change and share it, but any copy or modified version you distribute must stay open source, with its source code, under the same license.
 
 ---
 

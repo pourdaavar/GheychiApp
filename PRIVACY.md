@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="design/gheychi-icon.svg" width="84" alt="Gheychi">
+  <img src="design/gillet-icon.svg" width="84" alt="Gillet">
 </p>
 
 <h1 align="center">Privacy Policy &amp; Data Safety</h1>
 
 <p align="center">
-  <b>Gheychi Plus</b> (<code>com.rineex.gheychiplus</code> · Google Play: <code>com.rineex.gheychiplus.play</code>) · Open-source Android SMS/MMS manager<br>
+  <b>Gillet</b> (<code>com.rineex.gillet</code> · Google Play: <code>com.rineex.gillet.play</code>) · Open-source Android SMS/MMS manager<br>
   Effective date: 2026-12-16 · License: GNU GPL-3.0
 </p>
 
@@ -28,7 +28,7 @@
 
 ## 🌐 Network Requests & Optional Data Sharing
 
-Gheychi does not run background telemetry or tracking. **The Google Play build makes no network connections at all:** it does not ask for the `INTERNET` permission, so Android blocks it from the network, and its spam model only changes when Google Play updates the app. Everything in this section applies only to the standalone GitHub APK build, which uses network access (`INTERNET` / `ACCESS_NETWORK_STATE`) only for:
+Gillet does not run background telemetry or tracking. **The Google Play build makes no network connections at all:** it does not ask for the `INTERNET` permission, so Android blocks it from the network, and its spam model only changes when Google Play updates the app. Everything in this section applies only to the standalone GitHub APK build, which uses network access (`INTERNET` / `ACCESS_NETWORK_STATE`) only for:
 
 ### Google and OpenRouter
 
@@ -39,7 +39,7 @@ An Android Keystore key protects the OpenRouter API key in non-backup storage. T
 ### Optional User-Initiated Spam / Not-Spam Reports
 - **When it happens:** Only when you explicitly choose to report a message as **Spam** or **Not spam** and confirm sending in the editable preview dialog.
 - **What is sent:** Phone numbers and web links are stripped automatically before the preview is shown, and you can edit or delete any personal details (such as names, OTP codes, or addresses) before tapping send. Only the edited message text and its label (`spam` or `ham`) are sent over HTTPS to a Google Form connected to the open-source [sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset) project.
-- **What is not sent:** Gheychi does not attach your phone number, sender address, contacts, account info, or device advertising/hardware IDs to a report.
+- **What is not sent:** Gillet does not attach your phone number, sender address, contacts, account info, or device advertising/hardware IDs to a report.
 
 ### Spam Detection Model Updates
 - **When it happens:** Periodically (or when you tap to check in Settings) to check for newer public spam classification models.
@@ -60,7 +60,7 @@ APK self-updates are disabled by default.
 
 ## 🛡️ Ads, Analytics & Third-Party Trackers
 
-- Gheychi contains **no advertisements**, **no analytics SDKs**, and **no crash-reporting or behavioral tracking SDKs**.
+- Gillet contains **no advertisements**, **no analytics SDKs**, and **no crash-reporting or behavioral tracking SDKs**.
 - Links you choose to tap inside SMS messages or Settings (such as Help & feedback, Privacy policy, or Open-source licenses) open in your device's browser.
 
 ## 🗑️ Data Retention & Control
