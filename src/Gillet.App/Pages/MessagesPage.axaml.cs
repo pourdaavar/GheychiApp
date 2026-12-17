@@ -651,8 +651,13 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
                 unread = 0;
             }
 
-            var thread = FindThread(request.ThreadId)
-                         ?? ThreadItem.ForConversation(request.ThreadId, request.SubId, request.Name, request.Address);
+            var thread = FindThread(request.ThreadId);
+            if (thread == null)
+            {
+                var contact = await Task.Run(() => ConversationReader.ReadContactName(Platform.AppContext, request.Address));
+                thread = ThreadItem.ForConversation(request.ThreadId, request.SubId, contact ?? request.Name,
+                    request.Address, !string.IsNullOrWhiteSpace(contact));
+            }
             thread.Count = unread;
             thread.IsUnread = unread > 0;
 
@@ -1811,6 +1816,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         {
             ThreadId = threadId,
             Name = name,
+            IsContact = !string.IsNullOrWhiteSpace(recipient.ContactName),
             Phone = phone,
             Initials = ThreadItem.GenerateInitials(name),
             IconFile = ThreadItem.DetectIcon(name, recipient.Address),

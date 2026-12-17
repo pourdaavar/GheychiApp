@@ -201,7 +201,7 @@ public sealed class ThreadItem : INotifyPropertyChanged
     };
 
     /// <summary>A row for a conversation known only by its id, name and address, e.g. one opened from a notification before the inbox is loaded.</summary>
-    public static ThreadItem ForConversation(long threadId, int subId, string name, string address)
+    public static ThreadItem ForConversation(long threadId, int subId, string name, string address, bool isContact = false)
     {
         var phone = Gillet.Core.Services.PhoneNumberNormalizer.FormatDisplay(address);
         var title = string.IsNullOrWhiteSpace(name) ? phone : name;
@@ -210,6 +210,7 @@ public sealed class ThreadItem : INotifyPropertyChanged
             ThreadId = threadId,
             SubId = Math.Max(0, subId),
             Name = title,
+            IsContact = isContact,
             Phone = phone,
             Initials = GenerateInitials(title),
             IconFile = DetectIcon(title, address),

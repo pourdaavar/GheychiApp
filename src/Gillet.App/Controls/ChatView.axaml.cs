@@ -173,6 +173,7 @@ public partial class ChatView : UserControl
             DetachLiveUpdates();
             _liveVm = Vm;
             _liveVm.MessagesAppended += OnMessagesAppended;
+            _liveVm.Messages.CollectionChanged += OnChatMessagesChanged;
             _liveVm.Pending.Attach();
         }
 
@@ -185,6 +186,7 @@ public partial class ChatView : UserControl
             return;
 
         _liveVm.MessagesAppended -= OnMessagesAppended;
+        _liveVm.Messages.CollectionChanged -= OnChatMessagesChanged;
         _liveVm.Pending.Detach();
         _liveVm.StopLiveUpdates();
         _liveVm = null;
@@ -780,20 +782,18 @@ public partial class ChatView : UserControl
             return;
         }
 
-        if (_holdFired || _stoppedFling || Vm is not { } vm || (e.Source as StyledElement)?.DataContext is not ChatMessage message)
-            return;
-
-        switch (PartOf(e.Source as Visual))
+        if (_holdFired || _stoppedFling || Vm is not { } vm) return;
+        var part = PartOf(e.Source as Visual);
+        var context = (e.Source as StyledElement)?.DataContext;
+        if (part == "suggestion" && context is string choice)
         {
-            case "suggestion":
-                if (message.ShowSuggestion && vm.CanReply && Composer.IsVisible)
-                {
-                    vm.Draft = string.IsNullOrWhiteSpace(vm.Draft) ? message.Suggestion! : vm.Draft + " " + message.Suggestion;
-                    MessageEntry.Focus();
-                    MessageEntry.CaretIndex = vm.Draft.Length;
-                }
-                break;
+            ChooseReply(vm, choice);
+            return;
+        }
+        if (context is not ChatMessage message) return;
 
+        switch (part)
+        {
             case "failed":
                 Retry(vm, message);
                 break;

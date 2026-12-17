@@ -213,14 +213,14 @@ public sealed class ChatMessage : INotifyPropertyChanged
     public IBrush SelectionStroke => _isSelected ? Palette.Transparent : UncheckedStroke;
     public double SelectionStrokeThickness => _isSelected ? 0 : 1.5;
 
-    private string? _suggestion;
-    public string? Suggestion
+    private string[] _suggestions = [];
+    public string[] Suggestions
     {
-        get => _suggestion;
-        set { if (SetField(ref _suggestion, value)) OnPropertyChanged(nameof(ShowSuggestion)); }
+        get => _suggestions;
+        set { if (SetField(ref _suggestions, value)) OnPropertyChanged(nameof(ShowSuggestion)); }
     }
-    public bool ShowSuggestion => !IsSelectionMode && !string.IsNullOrEmpty(Suggestion);
-    internal bool SuggestionRequested { get; set; }
+    public bool ShowSuggestion => !IsSelectionMode && Suggestions.Length > 0;
+
     internal bool TaskSaved { get; set; }
 
     private bool _isSelectionMode;

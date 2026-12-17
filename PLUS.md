@@ -25,7 +25,7 @@ Long-press an SMS and choose a task or event. Edit the title and notes, choose a
 
 In Settings → Integrations → OpenRouter enter a personal key, test it, choose a model by ID or search, and save. Configure tone, language and instructions here. Keep secrets out of instructions. Model charges and provider data policies apply.
 
-Open a conversation and choose ⋮ → Enable smart replies. This opt-in applies to that chat only. Eligible visible incoming messages are sent individually to the selected model. Suggestions may cost money. Tap a suggestion to append it to your editable draft. Sending remains manual. Disable it from the same menu.
+Smart replies default to on for saved contacts when OpenRouter is configured. Change the default in OpenRouter settings or override it for one conversation in ⋮. Only the latest message in an open chat can trigger generation, and only if incoming, eligible and visible. One request produces up to three alternatives and may cost money. Tap one to edit it. Tap another to switch choices without losing the text you originally typed. Sending remains manual.
 
 Connect Google Tasks first. Swipe a bubble in either direction until the release cue appears, then release to save to the default Google Tasks list without a confirmation. Drag back to cancel. Long-press for an editable task or event. Smart replies also enable suggested titles, dates and event details. Original SMS text stays in notes. If extraction fails the original SMS is used. Review possible verification codes using the manual editor.
 
@@ -35,7 +35,7 @@ Test both app languages and a narrow screen. Verify the original app can coexist
 
 ### Integration regression checks
 
-- With a configured model, enable smart replies in one conversation. Verify no suggestions in other chats, no automatic SMS send, and no automatic uploads of detected codes. Test swipes both ways, short drags, vertical scroll, cancellation and duplicate swipes.
+- With a configured model, open a contact and an unknown sender. Verify up to three alternatives on the latest incoming SMS only, none after sending, no suggestions for unknown numbers by default, no automatic SMS send, and no automatic uploads of detected codes. Test swipes both ways, short drags, vertical scroll, cancellation and duplicate swipes.
 - Type rapidly in the model search, then close it within 250 ms. Confirm no delayed redraw after closing. Pause typing and verify only the last query renders up to 30 matches.
 - Select a timed event spanning three dates, toggle all-day twice and verify both original times and dates. Save in all-day mode and verify the last displayed day is included.
 - With a test account, start a task or event save, edit notes while authorization is pending and confirm only the initial content arrives. Repeat with an OTP in the initial notes and cancel the warning. Verify no request is sent.

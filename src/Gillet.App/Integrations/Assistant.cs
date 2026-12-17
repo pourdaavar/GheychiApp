@@ -62,6 +62,14 @@ internal static class Assistant
                 picker.Add(results);
             });
         });
+        var contacts = ContactsEnabled;
+        string ContactLabel() => L(contacts ? "ContactsOn" : "ContactsOff");
+        form.Option(ContactLabel(), () =>
+        {
+            contacts = !contacts;
+            return Task.FromResult<string?>(ContactLabel());
+        });
+        form.Note(L("ContactSharing"));
         var tone = Choice(form, "Tone", Tones);
         var language = Choice(form, "Language", Languages);
         var instructions = form.Input(L("Custom"), Pref.Get("ai.custom", ""), true);
@@ -71,6 +79,7 @@ internal static class Assistant
             var credential = await ReadAsync();
             await Task.Run(() => store.Store(credential), form.Token);
             Pref.Set("ai.model", model.Text.Trim());
+            Pref.Set("ai.contacts", contacts);
             Pref.Set("ai.Tone", tone());
             Pref.Set("ai.Language", language());
             Pref.Set("ai.custom", instructions.Text ?? "");
@@ -93,14 +102,17 @@ internal static class Assistant
 
     public static bool Configured => !string.IsNullOrEmpty(Pref.Get("ai.model", ""));
 
-    public static async Task<string?> Suggest(string text, CancellationToken ct)
+    public static bool ContactsEnabled => Pref.Get("ai.contacts", true);
+
+    public static async Task<string[]> Suggest(string text, CancellationToken ct)
     {
         var instructions = Pref.Get("ai.custom", "");
-        if (!MessageDetails.CanSuggest(text + instructions)) return null;
+        if (!MessageDetails.CanSuggest(text + instructions)) return [];
         var language = Pref.Get("ai.Language", "Auto");
-        return await Generate(new WritingRequest(WritingMode.Reply, text,
-            "Give one short natural reply. " + instructions, Pref.Get("ai.Tone", "Friendly"),
+        var raw = await Generate(new WritingRequest(WritingMode.Reply, text,
+            instructions, Pref.Get("ai.Tone", "Friendly"),
             language == "Auto" ? "Match the input language" : language), ct);
+        return raw == null ? [] : ReplyDrafts.Parse(raw);
     }
 
     public static async Task<MessageDetails?> Details(string text, DateTime timestamp, CancellationToken ct)
