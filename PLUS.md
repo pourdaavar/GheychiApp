@@ -41,3 +41,7 @@ Test both app languages and a narrow screen. Verify the original app can coexist
 - Type rapidly in the model search, then close it within 250 ms. Confirm no delayed redraw after closing. Pause typing and verify only the last query renders up to 30 matches.
 - Select a timed event spanning three dates, toggle all-day twice and verify both original times and dates. Save in all-day mode and verify the last displayed day is included.
 - With a test account, start a task or event save, edit notes while authorization is pending and confirm only the initial content arrives. Repeat with an OTP in the initial notes and cancel the warning. Verify no request is sent.
+
+## Versioning
+
+Tag stable releases on main as `gillet-vMAJOR.MINOR.PATCH` and release candidates on develop as `gillet-vMAJOR.MINOR.PATCH-rc.1`. Increment PATCH for fixes, MINOR for compatible features and MAJOR for breaking changes. After the initial 1.0.0 release, use a new tag for each published version. The release workflow strips the prefix for Android versionName and reserves version codes above 1000 for releases. The public [APK link](https://github.com/pourdaavar/GheychiApp/releases/latest/download/Gillet.apk) follows the latest stable release.

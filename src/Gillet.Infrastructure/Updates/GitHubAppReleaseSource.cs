@@ -97,6 +97,8 @@ public sealed class GitHubAppReleaseSource : IAppReleaseSource
     /// </summary>
     public static string ApkUrl(string tag, string? abi = null)
     {
+        if (tag.StartsWith("gillet-v", StringComparison.OrdinalIgnoreCase))
+            return $"https://github.com/{Repository}/releases/download/{Uri.EscapeDataString(tag)}/Gillet.apk";
         var version = tag.StartsWith('v') ? tag[1..] : tag;
         var name = abi is null ? $"Gillet-{version}.apk" : $"Gillet-{version}-{abi}.apk";
         return $"https://github.com/{Repository}/releases/download/{Uri.EscapeDataString(tag)}/{Uri.EscapeDataString(name)}";

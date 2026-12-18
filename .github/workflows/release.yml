@@ -8,6 +8,7 @@ name: Release
 on:
   push:
     tags:
+      - 'gillet-v[0-9]+.[0-9]+.[0-9]+*'
       - '[0-9]+.[0-9]+.[0-9]+*'
       - 'v[0-9]+.[0-9]+.[0-9]+*'
   workflow_dispatch:
@@ -64,7 +65,11 @@ jobs:
             exit 0
           fi
 
-          tag="${GITHUB_REF_NAME}"
+          tag="${GITHUB_REF_NAME#gillet-}"
+          if [[ "$GITHUB_REF_NAME" == gillet-* && ! "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc\.(0|[1-9][0-9]*))?$ ]]; then
+            echo "::error::Expected gillet-v1.2.3 or gillet-v1.2.3-rc.1"
+            exit 1
+          fi
           if [[ ! "$tag" =~ ^v?([0-9]+\.[0-9]+\.[0-9]+)(-rc([.-]?[0-9]+)?)?$ ]]; then
             echo "::error::Tag '$tag' is not a release (1.2.3) or release candidate (1.2.3-rc, 1.2.3-rc.1)."
             exit 1
@@ -177,7 +182,7 @@ jobs:
             -f net11.0-android
             -p:AndroidPackageFormat=apk
             -p:ApplicationDisplayVersion="${{ steps.tag.outputs.version }}"
-            -p:ApplicationVersion="${{ github.run_number }}"
+            -p:ApplicationVersion="$((1000 + GITHUB_RUN_NUMBER))"
             -p:InstallAndroidDependencies=true
             -p:AcceptAndroidSDKLicenses=True
             -p:AndroidSdkDirectory="${ANDROID_HOME}"
@@ -245,6 +250,9 @@ jobs:
           # The in-app updater downloads these by name (GitHubAppReleaseSource.ApkUrl): the APK for the phone's ABI,
           # else the universal one.
           collect "$RUNNER_TEMP/publish/universal" "Gillet-$version.apk" "arm64-v8a armeabi-v7a"
+          # Stable filename for the public /releases/latest/download/Gillet.apk link.
+          cp "$out/Gillet-$version.apk" "$out/Gillet.apk"
+          (cd "$out" && sha256sum Gillet.apk > Gillet.apk.sha256)
           for pair in $ANDROID_ABIS; do
             collect "$RUNNER_TEMP/publish/${pair%%:*}" "Gillet-$version-${pair#*:}.apk" "${pair#*:}"
           done
@@ -302,7 +310,7 @@ jobs:
             -p:GilletSelfUpdate=false
             -p:GilletGooglePlayBuild=true
             -p:ApplicationDisplayVersion="${{ steps.tag.outputs.version }}"
-            -p:ApplicationVersion="${{ github.run_number }}"
+            -p:ApplicationVersion="$((1000 + GITHUB_RUN_NUMBER))"
             -p:InstallAndroidDependencies=true
             -p:AcceptAndroidSDKLicenses=True
             -p:AndroidSdkDirectory="${ANDROID_HOME}"

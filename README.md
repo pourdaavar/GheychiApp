@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="README.en.md">English</a> ·
+  <a href="https://github.com/pourdaavar/GheychiApp/releases/latest/download/Gillet.apk"><b>دانلود مستقیم ژیلت برای اندروید</b></a> ·
   <a href="PLUS.md">ساخت ژیلت</a> ·
   <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">دیتاست و مدل</a> ·
   <a href="PRIVACY.md">حریم خصوصی</a>

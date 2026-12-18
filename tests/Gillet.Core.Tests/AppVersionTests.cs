@@ -6,6 +6,8 @@ namespace Gillet.Core.Tests;
 public sealed class AppVersionTests
 {
     [Theory]
+    [InlineData("gillet-v1.2.3", 1, 2, 3, null)]
+    [InlineData("gillet-v1.2.3-rc.2", 1, 2, 3, 2)]
     [InlineData("1.2.3", 1, 2, 3, null)]
     [InlineData("v1.2.3", 1, 2, 3, null)]
     [InlineData("1.2.3-rc", 1, 2, 3, 0)]
@@ -25,6 +27,8 @@ public sealed class AppVersionTests
     [Theory]
     [InlineData("1.2.4", "1.2.3")]
     [InlineData("1.10.0", "1.9.9")]
+    [InlineData("gillet-v1.2.3", 1, 2, 3, null)]
+    [InlineData("gillet-v1.2.3-rc.2", 1, 2, 3, 2)]
     [InlineData("1.2.3", "1.2.3-rc.9")]
     [InlineData("1.2.3-rc.2", "1.2.3-rc.1")]
     [InlineData("1.2.3-rc.1", "1.2.3-rc")]

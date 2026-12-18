@@ -10,7 +10,7 @@ namespace Gillet.Core.Updates;
 public readonly record struct AppVersion(int Major, int Minor, int Patch, int? Candidate) : IComparable<AppVersion>
 {
     // Same shape release.yml accepts for a tag; the patch is optional so that "1.0", a local build's version, still reads.
-    private static readonly Regex Pattern = new(@"^v?(\d+)\.(\d+)(?:\.(\d+))?(?:-rc(?:[.-]?(\d+))?)?$",
+    private static readonly Regex Pattern = new(@"^(?:gillet-v|v)?(\d+)\.(\d+)(?:\.(\d+))?(?:-rc(?:[.-]?(\d+))?)?$",
         RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
     public bool IsCandidate => Candidate is not null;

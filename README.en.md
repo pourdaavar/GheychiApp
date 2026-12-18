@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="README.md">فارسی</a> ·
+  <a href="https://github.com/pourdaavar/GheychiApp/releases/latest/download/Gillet.apk"><b>Download Gillet APK</b></a> ·
   <a href="PLUS.md">Build Gillet</a> ·
   <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">Dataset &amp; model</a> ·
   <a href="PRIVACY.md">Privacy Policy</a>
