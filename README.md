@@ -1,12 +1,12 @@
-> [قیچی پلاس](PLUS.md) · ساخت با داکر، کارها و تقویم گوگل و تولید پیام با OpenRouter
+> [ژیلت](PLUS.md) · ساخت با داکر، کارها و تقویم گوگل و تولید پیام با OpenRouter
 
 <div dir="rtl">
 
 <p align="center">
-  <img src="design/gheychi-icon.svg" width="120" alt="قیچی">
+  <img src="design/gillet-icon.svg" width="120" alt="ژیلت">
 </p>
 
-<h1 align="center">قیچی</h1>
+<h1 align="center">ژیلت</h1>
 
 <p align="center">
   <b>پیامک‌هاتون، بدون مزاحم‌ها.</b><br>
@@ -15,7 +15,8 @@
 
 <p align="center">
   <a href="README.en.md">English</a> ·
-  <a href="PLUS.md">ساخت قیچی پلاس</a> ·
+  <a href="https://github.com/pourdaavar/GheychiApp/releases/latest/download/Gillet.apk"><b>دانلود مستقیم ژیلت برای اندروید</b></a> ·
+  <a href="PLUS.md">ساخت ژیلت</a> ·
   <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">دیتاست و مدل</a> ·
   <a href="PRIVACY.md">حریم خصوصی</a>
 </p>
@@ -26,16 +27,15 @@
   <img src="design/badges/aot.svg" alt=".NET 11 Native AOT">
   <img src="design/badges/model.svg" alt="Spam model on-device">
   <a href="LICENSE"><img src="design/badges/license.svg" alt="License: GPL-3.0"></a>
-  <a href="#-حمایت-از-قیچی"><img src="design/badges/donate.svg" alt="حمایت"></a>
 </p>
 
 ---
 
-## چرا قیچی؟
+## چرا ژیلت؟
 
 هر روز کلی پیامک تبلیغاتی، قرعه‌کشی و پیامک‌های ناخواسته میاد. هر کدوم هم با یه اعلان و صدای جدید حواس آدم رو پرت می‌کنن و بین این همه پیام، پیدا کردن پیام‌های مهم سخت‌تر می‌شه.
 
-قیچی یه برنامه‌ی پیامک کامله که این پیام‌ها رو با هوش مصنوعی **روی خود گوشی** تشخیص می‌ده و بی‌سروصدا می‌فرستتشون توی بخش «هرزنامه».
+ژیلت یه برنامه‌ی پیامک کامله که این پیام‌ها رو با هوش مصنوعی **روی خود گوشی** تشخیص می‌ده و بی‌سروصدا می‌فرستتشون توی بخش «هرزنامه».
 
 نه اعلان اضافه‌ای، نه صدای اضافه‌ای.
 متن پیام‌هاتون هم برای تشخیص به هیچ سروری فرستاده نمی‌شه.
@@ -74,7 +74,7 @@
 
 * کاملاً فارسی و راست‌چین، همراه با نسخه‌ی انگلیسی.
 * رنگ‌های **Material You** در اندروید ۱۲ به بالا، کنار رنگ‌های آماده‌ی برنامه.
-* روی گوشی فارسی، اسم برنامه «قیچی» می‌شه و متن لاتین توی محیط فارسی با فونت خودش نمایش داده می‌شه.
+* روی گوشی فارسی، اسم برنامه «ژیلت» می‌شه و متن لاتین توی محیط فارسی با فونت خودش نمایش داده می‌شه.
 * طراحی ساده و سبک، با هدف این که حتی با هزاران پیام هم برنامه روان بمونه.
 * برنامه با Native AOT مستقیم به کد ماشین کامپایل می‌شه، برای همین سریع باز می‌شه.
 
@@ -82,7 +82,7 @@
 
 مدل تشخیص هرزنامه توی مخزن جداگانه‌ی [sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset) آموزش داده می‌شه.
 
-دیتاست پیامک‌ها، کد آموزش و نسخه‌های مختلف مدل همون‌جا منتشر می‌شن و قیچی آخرین نسخه‌ی مدل رو از همون مخزن دریافت می‌کنه.
+دیتاست پیامک‌ها، کد آموزش و نسخه‌های مختلف مدل همون‌جا منتشر می‌شن و ژیلت آخرین نسخه‌ی مدل رو از همون مخزن دریافت می‌کنه.
 
 گزارش‌هایی که از داخل برنامه می‌فرستید هم می‌تونن به بهتر شدن دیتاست و مدل‌های بعدی کمک کنن.
 
@@ -96,8 +96,8 @@
 ## 📲 نصب
 
 * **نیازمندی:** اندروید ۷ یا بالاتر.
-* [ساخت قیچی پلاس و تنظیم گوگل و OpenRouter](PLUS.md)
-* دفعه‌ی اول که برنامه رو باز می‌کنید، قیچی رو به‌عنوان برنامه‌ی پیامک پیش‌فرض انتخاب کنید. اندروید فقط به برنامه‌ی پیش‌فرض اجازه می‌ده پیامک‌ها رو دریافت و مدیریت کنه.
+* [ساخت ژیلت و تنظیم گوگل و OpenRouter](PLUS.md)
+* دفعه‌ی اول که برنامه رو باز می‌کنید، ژیلت رو به‌عنوان برنامه‌ی پیامک پیش‌فرض انتخاب کنید. اندروید فقط به برنامه‌ی پیش‌فرض اجازه می‌ده پیامک‌ها رو دریافت و مدیریت کنه.
 
 ## 🛠️ ساخت از روی کد
 
@@ -110,9 +110,9 @@
 </div>
 
 ```bash
-git clone https://github.com/MahdiyarGHD/GheychiApp.git
+git clone https://github.com/pourdaavar/GheychiApp.git
 cd GheychiApp
-dotnet build src/Gheychi.App/Gheychi.App.csproj -c Release -f net11.0-android -p:AndroidNdkDirectory=<android-sdk>/ndk/27.2.12479018
+dotnet build src/Gillet.App/Gillet.App.csproj -c Release -f net11.0-android -p:AndroidNdkDirectory=<android-sdk>/ndk/27.2.12479018
 ```
 
 <div dir="rtl">
@@ -124,7 +124,7 @@ dotnet build src/Gheychi.App/Gheychi.App.csproj -c Release -f net11.0-android -p
 </div>
 
 ```bash
-dotnet test tests/Gheychi.Core.Tests
+dotnet test tests/Gillet.Core.Tests
 ```
 
 <div dir="rtl">
@@ -133,36 +133,18 @@ dotnet test tests/Gheychi.Core.Tests
 
 | پوشه                         | محتوا                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------- |
-| `src/Gheychi.App`            | خود برنامه‌ی Avalonia؛ صفحه‌ها، کنترل‌ها و کدهای مخصوص اندروید                  |
-| `src/Gheychi.Core`           | منطق اصلی و مستقل از پلتفرم؛ تشخیص هرزنامه، جستجو، تاریخ، اعلان‌ها و به‌روزرسانی |
-| `src/Gheychi.Infrastructure` | مدل تشخیص هرزنامه، دیتابیس SQLite، دریافت به‌روزرسانی‌ها و ارسال گزارش‌ها       |
+| `src/Gillet.App`            | خود برنامه‌ی Avalonia؛ صفحه‌ها، کنترل‌ها و کدهای مخصوص اندروید                  |
+| `src/Gillet.Core`           | منطق اصلی و مستقل از پلتفرم؛ تشخیص هرزنامه، جستجو، تاریخ، اعلان‌ها و به‌روزرسانی |
+| `src/Gillet.Infrastructure` | مدل تشخیص هرزنامه، دیتابیس SQLite، دریافت به‌روزرسانی‌ها و ارسال گزارش‌ها       |
 | `tests/`                     | تست‌های واحد                                                                     |
 
-## 💚 حمایت از قیچی
+## قدردانی
 
-<p align="center">
-  <a href="https://www.coffeete.ir/Whdyr"><img src="design/badges/coffeete-fa.svg" alt="حمایت در کافیته" height="56"></a>
-</p>
-
-</div>
-
-<img src="design/badges/usdt-trc20.svg" alt="USDT on TRC20">
-
-```
-TRryZSfnuNrPq3VFrPjZvysvEE6N8cZUDo
-```
-
-<img src="design/badges/gram-ton.svg" alt="Gram on TON">
-
-```
-UQCxTBCTB78fWfS-n13BSuCm9rbQBZkF07o7OPkF6e9M--HQ
-```
-
-<div dir="rtl">
+ژیلت بر پایهٔ [قیچی](https://github.com/MahdiyarGHD/GheychiApp) ساخته شده است. از [MahdiyarGHD](https://github.com/MahdiyarGHD)، توسعه‌دهندهٔ اصلی قیچی، و همهٔ مشارکت‌کنندگان برای ساخت و انتشار آزاد این برنامه سپاسگزاریم.
 
 ## 📄 مجوز
 
-حق نشر © ۲۰۲۶ MahdiyarGHD. قیچی نرم‌افزار آزاده و با مجوز [GNU GPL نسخه‌ی ۳](LICENSE) منتشر شده: می‌تونید ازش استفاده کنید، کدش رو بخونید، تغییرش بدید و پخشش کنید؛ ولی هر نسخه یا تغییری که منتشر می‌کنید هم باید متن‌باز و همراه با کد منبع، با همین مجوز باشه.
+حق نشر © ۲۰۲۶ MahdiyarGHD. ژیلت نرم‌افزار آزاده و با مجوز [GNU GPL نسخه‌ی ۳](LICENSE) منتشر شده: می‌تونید ازش استفاده کنید، کدش رو بخونید، تغییرش بدید و پخشش کنید؛ ولی هر نسخه یا تغییری که منتشر می‌کنید هم باید متن‌باز و همراه با کد منبع، با همین مجوز باشه.
 
 ---
 

@@ -15,7 +15,7 @@ from fontTools.merge import Merger
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.scaleUpem import scale_upem
 
-FONTS = Path(__file__).resolve().parent.parent / "src/Gheychi.App/UiAssets/Fonts"
+FONTS = Path(__file__).resolve().parent.parent / "src/Gillet.App/UiAssets/Fonts"
 FAMILY = "Gheychi Fa"
 
 # What Plus Jakarta Sans draws: Basic Latin, Latin-1, Latin Extended-A, general punctuation, currency, arrows.

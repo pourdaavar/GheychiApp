@@ -1,9 +1,0 @@
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="rectangle">
-            <corners android:radius="12dp" />
-            <solid android:color="@color/appicon_background" />
-        </shape>
-    </item>
-    <item android:drawable="@drawable/plus_mark" />
-</layer-list>

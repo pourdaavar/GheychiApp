@@ -1,0 +1,8 @@
+<resources>
+    <color name="appicon_background">#191919</color>
+    <color name="appicon_stock_background">#FF6B00</color>
+    <color name="appicon_bubble_background">#2147AA</color>
+    <color name="appicon_dots_background">#00594C</color>
+    <color name="appicon_forum_background">#462477</color>
+    <color name="appicon_light_background">#FFF2E6</color>
+</resources>
